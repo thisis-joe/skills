@@ -808,7 +808,7 @@
         "skills/_coco-shared/advanced/context.md",
         "skills/_coco-shared/workflow.md"
       ],
-      "team_override": "2026-10-23 staged-development decisions supersede generic timing, selection and document defaults where stated; see skills/_coco-shared/decisions.md#accepted-staged-development-decisions-2026-10-23. Original essential_rules and adaptation facts are preserved."
+      "team_override": "2026-10-23 staged-development decisions supersede generic timing, selection and document defaults where stated; see skills/_coco-shared/decisions.md#accepted-staged-development-decisions-2026-10-23. Original essential_rules and adaptation facts are preserved. For portable handoff and pickup, COCO reuses a reachable task record, carries the reason for governing choices, and leads with owner decisions that gate the requested outcome. See skills/_coco-shared/advanced/context.md#task-pickup."
     },
     {
       "path": "skills/productivity/teach/SKILL.md",
@@ -1286,7 +1286,7 @@
         "skills/_coco-shared/contracts.md#stop-signals",
         "skills/_coco-shared/workflow.md"
       ],
-      "team_override": "2026-10-23 staged-development decisions supersede generic timing, selection and document defaults where stated; see skills/_coco-shared/decisions.md#accepted-staged-development-decisions-2026-10-23. Original essential_rules and adaptation facts are preserved."
+      "team_override": "2026-10-23 staged-development decisions supersede generic timing, selection and document defaults where stated; see skills/_coco-shared/decisions.md#accepted-staged-development-decisions-2026-10-23. Original essential_rules and adaptation facts are preserved. For portable handoff and pickup, COCO reuses a reachable task record, carries the reason for governing choices, and leads with owner decisions that gate the requested outcome. See skills/_coco-shared/advanced/context.md#task-pickup."
     },
     {
       "path": "skills/debugging-and-error-recovery/SKILL.md",
@@ -2459,7 +2459,7 @@
         "skills/_coco-shared/advanced/start.md#former-pstack-playbook-coverage",
         "skills/_coco-shared/workflow.md"
       ],
-      "team_override": "2026-10-23 staged-development decisions supersede generic timing, selection and document defaults where stated; see skills/_coco-shared/decisions.md#accepted-staged-development-decisions-2026-10-23. Original essential_rules and adaptation facts are preserved."
+      "team_override": "2026-10-23 staged-development decisions supersede generic timing, selection and document defaults where stated; see skills/_coco-shared/decisions.md#accepted-staged-development-decisions-2026-10-23. Original essential_rules and adaptation facts are preserved. For portable handoff and pickup, COCO reuses a reachable task record, carries the reason for governing choices, and leads with owner decisions that gate the requested outcome. See skills/_coco-shared/advanced/context.md#task-pickup."
     },
     {
       "path": "pstack/skills/principle-attack-the-premise/SKILL.md",
