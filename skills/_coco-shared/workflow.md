@@ -85,13 +85,16 @@ introductory approval. A mere recommendation or keyword match does not select it
 
 Before writing a behavioral test or implementation for a slice, use its actual
 input/output examples to find unsettled choices that change the public result.
-Recover answers from the request, accepted decisions and existing contracts first.
-Matching identity, handling a collision and choosing emitted representation are
-separate choices when they affect this task; settling one does not settle the
-others. Ask only the unresolved material choice. If its owner has no answer,
-leave dependent behavior pending and continue independent permitted work. This
-is not a fixed questionnaire or renewed approval for settled work; reversible
-implementation details remain the agent's choice.
+Before asking, check each part of the proposed question, including conditional
+follow-ups, against the request and the applicable approved rules. A rule can
+already fix what happens under either answer. Use that result to explain the
+options; ask the owner only for the choice that still changes the outcome.
+Matching, collision handling and output format can have different answers.
+Resolve apparent conflicts by scope, authority and explicit supersession. If
+applicable sources still disagree, ask which result should govern. An example
+or current implementation alone does not establish approval. If all answers
+are settled, proceed. Leave only dependent work pending and continue
+independent permitted work. Reversible implementation details are yours.
 
 Repeat this check when implementation or verification exposes a technical
 constraint that would change agreed inputs, outputs or failure behavior. Preserve
@@ -102,7 +105,7 @@ contract, and keep dependent behavior pending while unanswered.
 Investigate facts yourself. A decision question names a concrete situation,
 understandable alternatives, resulting behavior/cost, and a recommended answer
 with its reason. Follow dependency-ready rounds in an explicit grill. When the
-current behavior and failure cases are usable, preview further useful questions
+current behavior and failure cases are usable, preview remaining material questions
 with recommended values and effects; offer deeper questioning or adoption of
 those displayed defaults and the next skill. The user's delegation accepts the
 displayed recommendations; unknown material choices still require a question.
