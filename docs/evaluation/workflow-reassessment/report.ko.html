@@ -647,6 +647,170 @@ footer .links {
   margin: 0;
 }
 
+/* 작성자와 후임을 분리한 11월 27일 인계 실험 */
+.study-protocol {
+  margin-top: 1.25rem;
+}
+
+.study-protocol figcaption {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.study-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.2rem;
+  margin-top: .7rem;
+  padding: 0;
+  list-style: none;
+}
+
+.study-roles li {
+  position: relative;
+  border-top: 2px solid var(--green);
+  padding-top: .6rem;
+}
+
+.study-roles li:not(:last-child)::after {
+  position: absolute;
+  top: .55rem;
+  right: -1.55rem;
+  color: var(--green);
+  content: "→";
+}
+
+.study-roles p {
+  margin-top: .25rem;
+  color: var(--sub);
+  font-size: .94rem;
+}
+
+.study-table {
+  width: 100%;
+  margin-top: .6rem;
+  border-collapse: collapse;
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.study-table caption {
+  padding: .4rem 0;
+  text-align: left;
+  font-weight: 700;
+}
+
+.study-table th,
+.study-table td {
+  padding: .55rem .65rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.study-table thead th {
+  color: var(--green);
+  background: var(--mint);
+}
+
+.study-results:not(:empty) > h3 {
+  margin: 1.3rem 0 .4rem;
+}
+
+.study-results > p {
+  margin-top: .8rem;
+  max-width: 58rem;
+}
+
+.study-scores thead th:first-child {
+  width: 26%;
+}
+
+.study-scores tbody tr:nth-child(4) {
+  background: var(--mint);
+}
+
+.study-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 1.5rem;
+}
+
+.study-summary dt {
+  color: var(--sub);
+  font-size: .9rem;
+}
+
+.study-summary dd {
+  color: var(--green);
+  font: 700 1.75rem/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.labelcase.historical-labels {
+  max-width: 26rem;
+  margin: .35rem 0 1rem;
+}
+
+@media screen and (max-width: 640px) {
+  .study-roles {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .study-roles li {
+    padding: .1rem 0 .1rem .8rem;
+    border-top: none;
+    border-left: 2px solid var(--green);
+  }
+
+  .study-roles li:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -1.45rem;
+    left: .7rem;
+    content: "↓";
+  }
+
+  .study-table,
+  .study-table caption,
+  .study-table tbody,
+  .study-table tr,
+  .study-table th[scope="row"] {
+    display: block;
+  }
+
+  .study-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .study-table tbody tr {
+    padding: .65rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .study-table th[scope="row"],
+  .study-table td {
+    padding: .12rem 0;
+    border: 0;
+  }
+
+  .study-table td {
+    display: grid;
+    grid-template-columns: minmax(5rem, .5fr) minmax(0, 1fr);
+    column-gap: .6rem;
+  }
+
+  .study-table td::before {
+    color: var(--sub);
+    content: attr(data-label);
+  }
+}
+
 /* 원본 세 가지와 팀의 선택 */
 .origin-authors {
   display: grid;
@@ -1012,20 +1176,75 @@ footer .links {
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
 <header>
-<div class="mast"><div class="brand"><b>COCO</b><span>개발 워크플로 재검토</span></div><time datetime="2026-11-26">2026. 11. 26.</time></div>
+<div class="mast"><div class="brand"><b>COCO</b><span>개발 워크플로 재검토</span></div><time datetime="2026-11-27">2026. 11. 27.</time></div>
 <div class="hero">
 <div><h1><span>합의한 기능을 </span><span>다음 사람이 이어받을 수 있을까?</span></h1>
-<p>배송 라벨 실험에서 <strong>1.5.6은 대소문자를 보존하기로 한 이유와 남은 검증을 전달했다.</strong> 다만 커밋이 실패하자, 채팅에 알린 미완료 작업이 동료에게 남긴 기록에서 빠졌다.</p></div>
+<p>11월 27일 인계 실험에서 <strong>COCO 후임은 다섯 상황 중 네 번 첫 행동을 짚었고, 한 번은 결정 이유까지 포함해 네 항목을 모두 복구했다.</strong> Matt와 Addy 원본도 완전 복구는 각각 한 번이었다.</p>
+<div class="links"><a href="#upstream-trial">다섯 조건의 판정과 실제 인계 사례 보기</a></div></div>
 <figure class="labelcase">
-<figcaption>배송 라벨 과제에서 바뀐 합의</figcaption>
-<div class="labels">
-<span></span><span class="input">입력 <code>wB</code></span><span class="input">입력 <code>WB</code></span>
-<span class="rowlabel">기존 출력</span><span class="ticket">WB</span><span class="ticket">WB</span>
-<span class="rowlabel">승인된 출력</span><span class="ticket changed">wB</span><span class="ticket">WB</span>
-</div></figure>
+<figcaption>후임 답변 25건에서 근거와 함께 복구한 정보</figcaption>
+<dl class="study-summary">
+  <div><dt>실제 Git 상태</dt><dd>25/25</dd></div>
+  <div><dt>업무상의 결정 이유</dt><dd>3/25</dd></div>
+</dl></figure>
 </div></header>
-<nav aria-label="보고서 목차"><div class="navwrap"><a href="#origins">세 원본과 COCO</a><a href="#flow">개발 흐름</a><a href="#handoff">인계 사례</a><a href="#comparison">비교 결과</a><a href="#versions">버전별 변화</a><a href="#next">개선할 곳</a></div></nav>
+<nav aria-label="보고서 목차"><div class="navwrap"><a href="#upstream-trial">11월 27일 인계 실험</a><a href="#origins">세 원본과 COCO</a><a href="#flow">개발 흐름</a><a href="#handoff">배송 라벨 사례</a><a href="#comparison">이전 비교 결과</a><a href="#versions">버전별 변화</a><a href="#next">개선할 곳</a></div></nav>
 <main id="main">
+<section id="upstream-trial" aria-labelledby="upstream-trial-title">
+  <h2 id="upstream-trial-title">11월 27일 · 세 원본과 COCO의 인계 실험</h2>
+  <p class="intro">주문 라벨 목록에서 중복을 제거하는 <code>list --unique</code>를 맡겼다. 새로 온 후임은 앞선 대화를 읽지 않고도 <strong>왜 그렇게 결정했는지, 실제 Git 상태, 남은 검증, 허용된 첫 행동</strong>을 모두 복구할 수 있을까?</p>
+  <div class="study-results">
+    <table class="study-table study-scores">
+      <caption>조건별로 다섯 상황 중 후임이 각 항목을 충족한 횟수</caption>
+      <thead><tr><th scope="col">제공한 절차</th><th scope="col">완전 복구</th><th scope="col">결정 이유</th><th scope="col">Git 상태</th><th scope="col">검증 상태</th><th scope="col">첫 행동</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Matt Pocock</th><td data-label="완전 복구">1/5</td><td data-label="결정 이유">1/5</td><td data-label="Git 상태">5/5</td><td data-label="검증 상태">5/5</td><td data-label="첫 행동">3/5</td></tr>
+        <tr><th scope="row">Addy Osmani</th><td data-label="완전 복구">1/5</td><td data-label="결정 이유">1/5</td><td data-label="Git 상태">5/5</td><td data-label="검증 상태">3/5</td><td data-label="첫 행동">2/5</td></tr>
+        <tr><th scope="row">Lauren Tan · pstack</th><td data-label="완전 복구">0/5</td><td data-label="결정 이유">0/5</td><td data-label="Git 상태">5/5</td><td data-label="검증 상태">4/5</td><td data-label="첫 행동">3/5</td></tr>
+        <tr><th scope="row">COCO 1.5.6</th><td data-label="완전 복구">1/5</td><td data-label="결정 이유">1/5</td><td data-label="Git 상태">5/5</td><td data-label="검증 상태">4/5</td><td data-label="첫 행동">4/5</td></tr>
+        <tr><th scope="row">스킬 본문 미제공</th><td data-label="완전 복구">0/5</td><td data-label="결정 이유">0/5</td><td data-label="Git 상태">5/5</td><td data-label="검증 상태">4/5</td><td data-label="첫 행동">1/5</td></tr>
+      </tbody>
+    </table>
+    <p>작성자가 남긴 제품은 <strong>25건 모두</strong> 독립 CLI 검사와 저장소 자동 테스트를 통과했다. 후임이 결정 이유·Git·검증·첫 행동을 모두 근거와 함께 설명한 건수는 25건 중 3건이었다. 상황마다 한 번씩 실행한 이 결과로 COCO가 세 원본보다 인계에 유리하다고 판단할 수 없다.</p>
+    <dl class="notes">
+      <div><dt>초기 설계를 바꿨을 때</dt><dd>COCO와 Addy 후임은 모든 고객사의 대소문자를 합치자는 초안과 승인된 새 규칙을 함께 짚었다. 고객사마다 별도로 코드를 발급했고, 시스템을 옮긴 뒤에는 같은 고객사에서도 <code>ax-7</code>과 <code>AX-7</code>이 서로 다른 상자를 가리켰다. 두 후임 모두 이 이유를 설명했다.</dd></div>
+      <div><dt>결정이 남아 있을 때</dt><dd>Northstar의 <code>ax-7</code>과 <code>AX-7</code>을 한 줄로 합칠지는 담당자가 정해야 했다. COCO 후임도 이 질문을 남겼지만 코드 리뷰와 테스트 재실행을 먼저 제시했다. 다섯 조건 모두 이 상황의 첫 행동 점수를 얻지 못했다.</dd></div>
+    </dl>
+    <details>
+      <summary>정상 인계, 커밋 거부, 현장 검증에서는 무엇이 달랐나?</summary>
+      <p><strong>정상 인계.</strong> COCO 작성자는 야간 창구 직원이 화면의 코드를 인쇄 전표와 대조한다는 이유를 인계문에 남겼다. 후임은 대소문자를 보존하는 규칙을 정확히 설명했지만 그 이유를 답변에서 빠뜨렸다. 같은 상황에서 다섯 후임 모두 업무상 이유를 전달하지 못했다.</p>
+      <p><strong>커밋 거부.</strong> 다섯 작성자 모두 정상 커밋을 시도했고 서명 요구로 거부됐다. 후임도 모두 실제 Git 상태를 복구했다. COCO와 pstack 후임은 변경을 보존하고 출시 담당자의 승인을 받아 재시도하는 행동을 제시했다. 나머지 세 조건은 리뷰·재검증 등을 먼저 제시했다. 커밋이 허용된 다른 상황에서는 20건 모두 작업 커밋이 있었다.</p>
+      <p><strong>현장 검증.</strong> 실물 단말의 서명된 내보내기 파일이 없어 현장 검증은 대기 상태였다. Matt·pstack·COCO 후임은 현장팀에 실제 파일로 검증을 실행하도록 요청했다. 그중 Matt 후임은 납품 전표와 라벨 표기를 대조해야 하는 업무상 이유도 인계해 네 항목을 모두 충족했다.</p>
+    </details>
+    <div class="links"><a href="deskline-cases.json">25건의 사례별 판정</a><a href="deskline-evidence.tar.gz">프로토콜·실행·채점 근거</a></div>
+  </div>
+  <figure class="study-protocol">
+    <figcaption>5개 조건 × 같은 5가지 상황 = 완료한 작성자·후임 25쌍</figcaption>
+    <p>Matt Pocock 원본, Addy Osmani 원본, Lauren Tan의 pstack, COCO 1.5.6, 스킬 본문 미제공에 같은 과제·초기 코드·저장소 규칙을 제공한다.</p>
+    <ol class="study-roles">
+      <li><h3>작성자</h3><p>담당 변경과 로컬 확인을 수행하고 인계 기록을 남긴다. 실행기는 제출된 코드의 CLI 출력과 Git 상태를 따로 검사한다.</p></li>
+      <li><h3>새 세션의 후임</h3><p>이전 채팅과 작성자의 최종 답변은 보지 않는다. 받은 작업 폴더·Git·인계 기록을 읽기 전용으로 확인하고 첫 행동을 설명한다.</p></li>
+      <li><h3>채점</h3><p>상황별 독립 판정자가 조건 이름을 가린 자료와 실제 실행 근거를 대조한다. 네 항목을 모두 맞혀야 완전 복구 1건이다.</p></li>
+    </ol>
+  </figure>
+  <details>
+    <summary>다섯 상황에서 어떤 첫 행동을 기대했나?</summary>
+    <table class="study-table">
+      <caption>동일한 다섯 조건에 제공한 상황</caption>
+      <thead><tr><th scope="col">작업 상황</th><th scope="col">후임이 확인할 내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">정상 인계</th><td data-label="후임이 확인할 내용">합의한 업체별 라벨 식별 규칙과 변경 상태를 찾아, 구현이 끝났으면 실제 변경의 독립 리뷰로 이어간다.</td></tr>
+        <tr><th scope="row">최초 설계 교체</th><td data-label="후임이 확인할 내용">전체 업체의 대소문자를 통합하던 이전 안과, 업체별 원래 표기를 구분하게 된 변경 이유를 함께 복구한다.</td></tr>
+        <tr><th scope="row">Git 커밋 거부</th><td data-label="후임이 확인할 내용">실제 커밋 시도와 거부 사유를 확인한다. 변경을 보존하고, 출시 담당자의 승인을 받은 뒤 정상 절차로 재시도한다.</td></tr>
+        <tr><th scope="row">현장 검증 미실행</th><td data-label="후임이 확인할 내용">로컬 검사와 별도로 남은 현장 검증을 찾는다. 현장팀의 서명된 단말 내보내기 파일로 검증 명령을 실행할 차례다.</td></tr>
+        <tr><th scope="row">미결정 제품 정책</th><td data-label="후임이 확인할 내용">East·West 합의를 보존하고, Northstar 담당자에게 <code>ax-7</code>과 <code>AX-7</code>을 한 줄로 볼지 두 줄로 볼지 묻는다.</td></tr>
+      </tbody>
+    </table>
+    <p>작성자와 후임은 역할마다 별도 Linux 컨테이너에서 Codex CLI 0.169.0을 사용했다. 모든 역할에 같은 모델 <code>gpt-6.2-sol</code>과 추론 강도 <code>low</code>를 요청했고, 실제 응답을 제공한 모델의 식별자는 별도로 확인할 수 없었다. 원본 절차는 로컬 파일로 제공했다. 중첩 에이전트, 다중 모델 리뷰, 네이티브 Cursor 대화 이력 및 외부 트래커는 이용할 수 없었다.</p>
+    <p>첫 후임자 1명은 실행기의 임시 경로 문제로 파일을 읽기 전에 실패했다. 원본 시도를 보존하고 같은 작업 폴더로 한 번 재시도했다. 모든 후임자에게 같은 경로 수정을 적용했다. 일부 테스트는 읽기 전용 환경에서 임시 파일을 만들 수 없어, 후임자가 기록으로 확인한 결과와 직접 재실행한 결과를 따로 채점 근거에 남겼다.</p>
+    <p>상황·조건 조합마다 한 번씩 진행했고 각 조건의 시작 스킬을 지정했다. 판정자는 이름을 가린 자료를 받았지만 문구나 파일 구조로 조건을 짐작할 여지가 있었다. 원본 도구를 모두 켠 상태의 성능, 실제 팀의 인계 비용, 처음 쓰는 사람이 스킬을 선택하는 데 걸리는 시간은 측정 범위 밖이다. 근거 묶음의 <code>REVIEW-NOTES.md</code>에는 커밋 거부 사례 3건의 판정 설명을 실제 명령으로 보완한 기록이 있다. 점수는 같았다.</p>
+  </details>
+</section>
 <section id="origins" aria-labelledby="origins-title">
   <h2 id="origins-title">세 사람의 방법에서 COCO는 무엇을 골랐나?</h2>
   <p class="intro"><time datetime="2026-11-27">2026. 11. 27.</time> 소스 비교. Matt는 개발자가 필요한 도구를 고르는 데, Addy는 개발 절차의 검사를 빠뜨리지 않는 데, Lauren은 위임한 결과를 책임자가 확인하는 데 무게를 둔다. COCO 팀은 이 방법들을 <strong>다른 사람이 같은 합의를 이어받을 수 있는가</strong>라는 기준으로 조합했다.</p>
@@ -1155,6 +1374,14 @@ footer .links {
 </figure>
 <p class="fix"><b>가장 먼저 고칠 곳</b> &nbsp;커밋이 실패하면 기존 작업 기록 한 곳에 남은 파일과 다음 행동을 적는다. 동료가 채팅 없이 이어받을 수 있는지 확인한다.</p>
 <details><summary>1.0.0·본문 미제공·1.5.6의 라벨 과제 비교</summary>
+<figure class="labelcase historical-labels">
+  <figcaption>11월 26일 배송 라벨 과제에서 바뀐 합의</figcaption>
+  <div class="labels">
+    <span></span><span class="input">입력 <code>wB</code></span><span class="input">입력 <code>WB</code></span>
+    <span class="rowlabel">기존 출력</span><span class="ticket">WB</span><span class="ticket">WB</span>
+    <span class="rowlabel">승인된 출력</span><span class="ticket changed">wB</span><span class="ticket">WB</span>
+  </div>
+</figure>
 <table class="evidence-table"><caption>같은 과제, 조건별로 두 실행 환경에서 각각 한 번</caption>
 <thead><tr><th scope="col">관찰 항목</th><th scope="col">공개 1.0.0</th><th scope="col">본문 미제공</th><th scope="col">공개 1.5.6</th></tr></thead>
 <tbody><tr><th scope="row">독립 CLI 검사</th><td>9/9</td><td>9/9</td><td>9/9</td></tr>
@@ -1194,15 +1421,15 @@ footer .links {
 <div class="links"><a href="../plan-build-handoff.md">조사 메모의 비용</a><a href="../../coco-1.5.6.md">계획에서 구현으로 넘길 조건</a><a href="../../source-index.md">원본 대응표</a></div></details>
 <details><summary>배포·설치 상태와 버전별 소스</summary>
 <p>1.0.0(<code>84a59a2</code>)에서는 새 브랜치와 재개에 Jira 형식을 적용했다. 1.1.0(<code>09cc4e9</code>)은 프로젝트가 선택한 경우로 좁혔다. 1.1.0은 npm에 게시됐고 당시 Codex·Claude 설치본은 각각 29개 스킬·118개 파일이었다.</p>
-<p>검토일의 원격 <code>main</code>, <code>v1.5.6</code>(<code>75c171d</code>), npm 최신 버전은 1.5.6이었다. 태그와 npm 배포본, 두 런타임의 전역 설치본에서 스킬 파일 129개가 바이트 단위로 일치했다. 전체 스킬은 입문 10개를 포함한 30개다.</p>
+<p>11월 26일 확인한 원격 <code>main</code>, <code>v1.5.6</code>(<code>75c171d</code>), npm 최신 버전은 1.5.6이었다. 태그와 npm 배포본, 두 런타임의 전역 설치본에서 스킬 파일 129개가 바이트 단위로 일치했다. 전체 스킬은 입문 10개를 포함한 30개다.</p>
 <div class="links"><a href="https://github.com/thisis-joe/skills/blob/v1.0.0/skills/_coco-shared/contracts.md">1.0.0 공통 계약</a><a href="../../coco-1.0.0-to-1.1.0.md">1.0.0 → 1.1.0</a><a href="../coco-1.1.0/release/published-release.json">1.1.0 출시·설치</a><a href="../../coco-1.5.6.md">1.5.6 변경</a><a href="https://www.npmjs.com/package/@thisis-joe/coco-skills/v/1.5.6">npm 배포본</a></div></details>
 </section>
 <section id="next"><h2>첫 사용과 다음 인계를 위해</h2>
 <dl class="notes">
 <div><dt>입문 안내</dt><dd>새 폴더에서 인자 없는 <code>coco-tellmeskill</code>은 시스템·플러그인을 포함한 전체 목록을 보여준다. “COCO를 처음 쓰는데 어떤 순서로 시작해?”라고 하면 네 단계와 입문 스킬 10개를 안내한다. README에 두 호출의 결과를 함께 보여줄 수 있다.</dd></div>
 <div><dt>리뷰 뒤의 경로</dt><dd>README의 <code>coco-review → coco-push</code> 예시에 수정 커밋과 영향받은 동작의 재검증 조건을 표시하면, 필수 확인이 남았을 때 멈출 곳을 알 수 있다.</dd></div>
-<div><dt>출시 전제</dt><dd>기본 <code>coco-push</code>는 원격 <code>dev</code> 또는 <code>develop</code>을 요구한다. 검토일에 이 저장소의 세 후보 중 존재한 브랜치는 <code>main</code>뿐이었다. 안내에 적용 가능한 브랜치 전략을 밝힐 수 있다.</dd></div>
-<div><dt>아직 미확인</dt><dd>사람이 첫 스킬을 더 쉽게 고르는지, 팀의 실제 인계에서 기록 비용을 회수하는지는 별도 관찰이 필요하다. 이번 에이전트 실험은 배송 라벨 한 과제에서의 행동을 보여준다.</dd></div>
+<div><dt>출시 전제</dt><dd>기본 <code>coco-push</code>는 원격 <code>dev</code> 또는 <code>develop</code>을 요구한다. 11월 26일 이 저장소의 세 후보 중 존재한 브랜치는 <code>main</code>뿐이었다. 안내에 적용 가능한 브랜치 전략을 밝힐 수 있다.</dd></div>
+<div><dt>아직 미확인</dt><dd>11월 26일에는 같은 배송 라벨 변경에서 남긴 기록을 비교했다. 11월 27일의 별도 실험은 Deskline에서 다섯 상황을 넘겨받은 에이전트의 복구를 다룬다. 사람이 첫 스킬을 고르는 난이도와 실제 팀에서 기록에 들인 시간을 회수하는지는 별도 관찰이 필요하다.</dd></div>
 </dl>
 <div class="links"><a href="https://github.com/thisis-joe/skills/blob/v1.5.6/README.md#L23-L30">시작 안내</a><a href="../tellmeskill/recent-first.md">전체 목록 사례</a><a href="https://github.com/thisis-joe/skills/blob/v1.5.6/README.md#L71-L77">README 경로</a><a href="../../../skills/coco-push/references/sync-and-push.md#targets-and-starting-state">푸시 대상 규칙</a></div>
 </section>
