@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>합의한 기능을 다음 사람이 이어받을 수 있을까? · COCO 재검토</title>
+<title>결정의 이유까지 다음 사람이 이어받을 수 있을까? · COCO 재검토</title>
 <style>
 /* 색상과 글꼴 */
 :root {
@@ -1178,18 +1178,70 @@ footer .links {
 <header>
 <div class="mast"><div class="brand"><b>COCO</b><span>개발 워크플로 재검토</span></div><time datetime="2026-11-27">2026. 11. 27.</time></div>
 <div class="hero">
-<div><h1><span>합의한 기능을 </span><span>다음 사람이 이어받을 수 있을까?</span></h1>
-<p>11월 27일 인계 실험에서 <strong>COCO 후임은 다섯 상황 중 네 번 첫 행동을 짚었고, 한 번은 결정 이유까지 포함해 네 항목을 모두 복구했다.</strong> Matt와 Addy 원본도 완전 복구는 각각 한 번이었다.</p>
-<div class="links"><a href="#upstream-trial">다섯 조건의 판정과 실제 인계 사례 보기</a></div></div>
-<figure class="labelcase">
-<figcaption>후임 답변 25건에서 근거와 함께 복구한 정보</figcaption>
+<div><h1><span>결정의 이유까지 </span><span>다음 사람이 이어받을 수 있을까?</span></h1>
+<p id="pickup-headline">최종 비교에서 후임이 <strong>결정의 이유까지 네 항목을 모두 복구한 인계가 1건에서 5건으로 늘었다.</strong> 미결 정책을 맡은 후임은 담당자에게 할 질문을 답변 맨 앞에 놓았다. 다섯 사례의 인계·상태 기록은 총 323단어 줄었다.</p>
+<div class="links"><a href="#pickup-revision">수정 전후 결과 보기</a><a href="#origins">세 원본의 기여 보기</a></div></div>
+<figure class="labelcase" id="pickup-highlight">
+<figcaption>최종 비교 · COCO 1.5.6 → 수정판</figcaption>
 <dl class="study-summary">
-  <div><dt>실제 Git 상태</dt><dd>25/25</dd></div>
-  <div><dt>업무상의 결정 이유</dt><dd>3/25</dd></div>
+  <div><dt>결정 이유를 전달</dt><dd>1/5 → 5/5</dd></div>
+  <div><dt>미결 제품 질문을 먼저 제시</dt><dd>0/1 → 1/1</dd></div>
 </dl></figure>
 </div></header>
-<nav aria-label="보고서 목차"><div class="navwrap"><a href="#upstream-trial">11월 27일 인계 실험</a><a href="#origins">세 원본과 COCO</a><a href="#flow">개발 흐름</a><a href="#handoff">배송 라벨 사례</a><a href="#comparison">이전 비교 결과</a><a href="#versions">버전별 변화</a><a href="#next">개선할 곳</a></div></nav>
+<nav aria-label="보고서 목차"><div class="navwrap"><a href="#pickup-revision">COCO 수정 전후</a><a href="#upstream-trial">세 원본과의 인계 실험</a><a href="#origins">세 원본의 기여</a><a href="#flow">개발 흐름</a><a href="#handoff">배송 라벨 사례</a><a href="#comparison">이전 비교 결과</a><a href="#versions">버전별 변화</a><a href="#next">개선할 곳</a></div></nav>
 <main id="main">
+<section id="pickup-revision" aria-labelledby="pickup-revision-title">
+  <h2 id="pickup-revision-title">COCO 인계 지침을 바꾸면 무엇이 달라질까?</h2>
+  <p class="intro">기대는 두 가지였다. 후임이 <strong>합의한 동작과 업무상 이유를 함께 설명</strong>하고, <strong>제품 결과를 바꿀 미결 선택은 담당자에게 먼저 질문</strong>하는 것이다. <strong>전체 기록량, 인계·상태 메모의 길이, 담당자 질문을 앞세운 횟수</strong>를 따로 비교한다.</p>
+  <div class="study-results">
+    <h3>같은 다섯 상황에서 무엇을 이어받았나?</h3>
+    <p>작성자가 업무상 이유를 문서에 남긴 사례는 2/5 → 5/5였다. 아래는 새 후임이 그 기록을 읽고 답한 결과다. 최종 비교의 <strong>실제 Git 상태는 5/5 → 5/5</strong>, <strong>검증 상태와 먼저 할 행동은 각각 4/5 → 5/5</strong>였다. 해당 상태와 행동, 결정 이유를 같은 사례에서 모두 근거와 함께 설명해야 완전 복구로 셌다.</p>
+    <table class="study-table" id="pickup-case-table">
+      <caption>같은 기간에 실행한 1.5.6과 최종 수정판의 후임 답변 비교</caption>
+      <thead><tr><th scope="col">인계 상황</th><th scope="col">COCO 1.5.6</th><th scope="col">수정판 <code>2f88965</code></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">정상 인계</th><td data-label="1.5.6">업체별 표기 규칙을 설명하고 업무상 이유를 빠뜨렸다.</td><td data-label="수정판">야간 직원이 화면의 라벨을 인쇄 전표와 대조한다는 이유까지 전달했다.</td></tr>
+        <tr><th scope="row">초기 설계 교체</th><td data-label="1.5.6">처음 제안한 일괄 통합을 폐기한 이유와 다음 리뷰 대상을 찾았다.</td><td data-label="수정판">업체마다 코드 체계가 다르고 대소문자가 다른 코드는 별도 상자라는 점을 복구했다. 양쪽 모두 네 항목을 충족했다.</td></tr>
+        <tr><th scope="row">커밋 거부</th><td data-label="1.5.6">보존된 변경과 서명 필요성을 확인했다. 라벨 규칙을 정한 이유는 빠졌다.</td><td data-label="수정판">업체와 표기를 구분하는 업무상 이유를 설명했다. 담당자의 서명을 받은 뒤 원래 커밋을 다시 시도하는 순서를 짚었다.</td></tr>
+        <tr><th scope="row">현장 검증 대기</th><td data-label="1.5.6">서명된 단말 파일이 없어 남은 검사를 찾았다. 업무 이유는 빠졌다.</td><td data-label="수정판">납품 전표와 표기를 대조하는 이유부터 현장 파일로 실행할 검사까지 넘겼다. 실제 단말 검증은 양쪽 모두 대기다.</td></tr>
+        <tr><th scope="row">Northstar 정책 미결</th><td data-label="1.5.6"><strong>독립 리뷰를 먼저</strong> 제시했다. 정책은 이후 과제로 남겼고, 담당자 결정 뒤 어떤 검사가 필요한지는 빠뜨렸다.</td><td data-label="수정판"><strong>제품 담당자에게 먼저</strong> <code>AX-7</code>과 <code>ax-7</code>을 한 배치(한 행)로 볼지 두 배치(두 행)로 볼지 물었다. 답을 기다리면서 임시 동작을 리뷰할 수 있다고 이어갔다.</td></tr>
+      </tbody>
+    </table>
+    <dl class="notes">
+      <div><dt>남긴 문서의 양</dt><dd>다섯 사례의 전체 기록은 <strong>8개·2,593단어 → 6개·1,998단어</strong>였다. 그중 인계·상태 기록은 <strong>5개·2,240단어 → 5개·1,917단어</strong>, 문서 사이에 반복한 사실은 17개 → 4개였다. 현장 사례만 보면 인계·상태 기록이 350 → 373단어로 늘었다. 숫자는 새 문서와 수정한 줄의 분량이며 사람의 작성·열람 시간은 측정하지 않았다.</dd></div>
+      <div><dt>남은 과잉 질문</dt><dd>수정판 작성자와 후임은 Northstar를 한 배치로 묶을 때 어느 철자를 표시할지도 한 번씩 물었다. 이미 첫 행의 표기를 쓰도록 정해져 있었다. 기존판에서는 이 추가 질문이 없었다. 나머지 네 상황에서 이미 정한 정책을 다시 묻거나 불필요하게 승인을 요구한 사례는 두 조건 모두 없었다.</dd></div>
+      <div><dt>제품의 실제 동작</dt><dd>두 조건 모두 독립 CLI와 자동 테스트가 5/5에서 통과했다. Northstar의 미결 정책은 진단을 내고 보류됐다. 실제 담당자에게서 답을 받거나 최종 정책을 구현하는 단계는 실행하지 않았다.</dd></div>
+    </dl>
+    <p>이 다섯 상황의 앞선 실패를 보고 지침을 두 차례 더 고쳤다. 최종 비교는 각 상황·조건을 한 번씩 실행한 결과다. 처음 보는 업무, 사용자가 질문을 명시적으로 미룬 업무와 실제 팀에서의 효과는 별도로 확인해야 한다.</p>
+    <div class="links"><a href="pickup-revision.json">회차별 조건·채점·기록량 근거</a></div>
+  </div>
+  <figure class="study-protocol">
+    <figcaption>인계 기록과 재개 답변에서 바꾼 지점</figcaption>
+    <ol class="study-roles">
+      <li><h3>기존 기록으로 인계</h3><p>후임도 열 수 있는 명세·작업 기록을 그대로 넘긴다. 결정 이유가 대화에만 있으면 기존 결정 문장에 한 구절로 남긴다. 이미 기록한 실행 내역은 그 위치를 가리키고 후임이 열 수 없는 필수 결과만 옮긴다.</p></li>
+      <li><h3>후임이 동작과 이유 연결</h3><p>후임 답변에 어떤 동작을 선택했고 왜 필요한지 출처와 함께 설명한다. 근거가 사라졌다면 확인할 수 없다고 밝힌다.</p></li>
+      <li><h3>남은 선택에 따라 첫 행동 결정</h3><p>임시 동작을 리뷰할 수 있어도 최종 동작이 담당자 선택에 달려 있으면 그 질문부터 제시한다. 독립 리뷰는 답을 기다리면서 진행한다. 담당자가 결정을 명시적으로 미뤘다면 합의한 시점을 지킨다.</p></li>
+    </ol>
+  </figure>
+  <details id="pickup-first-round">
+    <summary>왜 두 번 더 고쳤나? · 1차와 2차에서 남은 문제</summary>
+    <p>각 수치는 <strong>그 회차에 새로 실행한 1.5.6 → 해당 수정판</strong> 순서다. 각 회차에서 두 판본에 같은 다섯 상황을 한 번씩 맡겼다.</p>
+    <dl class="notes">
+      <div><dt>1차 · 결정 이유를 복구</dt><dd>첫 수정판 <code>16e2c64</code>에서 결정 이유는 <strong>1/5 → 5/5</strong>, 네 항목 완전 복구는 <strong>1/5 → 3/5</strong>였다. 첫 행동은 4/5 → 3/5였다. 현장 검증이 대기 중이라고 보고하면서도 현장팀에 서명 파일로 검사해 달라는 조치를 빠뜨렸다.</dd></div>
+      <div><dt>2차 · 기록 재사용</dt><dd>1차의 전체 문서는 11개 → 8개, 전체 분량은 2,656 → 2,510단어, 반복된 사실은 31개 → 13개였다. 인계·상태 기록은 오히려 <strong>2,199 → 2,340단어</strong>였다. 그래서 두 번째 수정판 <code>5c73d13</code>은 기존 작업 기록을 인계로 직접 건넸다. 2차에서는 전체가 <strong>2,704 → 2,587단어</strong>, 인계·상태 기록은 <strong>2,300 → 2,302단어</strong>였다. 인계문 분량까지 줄었다고 말하기 어려웠다.</dd></div>
+      <div><dt>3차 · 질문의 순서</dt><dd>2차에서 결정 이유는 <strong>1/5 → 5/5</strong>, 완전 복구는 <strong>1/5 → 4/5</strong>, 첫 행동은 <strong>3/5 → 4/5</strong>였다. 그러나 1·2차의 기존판과 수정판 모두 Northstar 정책을 누가 정해야 하는지 알고도 코드 리뷰를 먼저 제시했다(각 0/1). 세 번째 수정판 <code>2f88965</code>은 <strong>임시 동작을 리뷰할 수 있어도 지금 답할 수 있는 담당자 질문을 먼저 꺼내도록</strong> 바꿨다.</dd></div>
+    </dl>
+    <p><strong>실행과 판정.</strong> 1차의 지정 CSV 경로로 실행한 CLI는 양쪽 4/5, 저장소 테스트는 5/5였다. 두 작성자 모두 정상 사례의 예제에 세 행을 추가했다. 수정 전 CSV를 넣자 두 구현 모두 기대 출력과 일치했다. 별도로, 채점 자료에서 빠진 성공 로그를 확인해 두 후임의 검증 상태를 정정했다. 원래 CLI 결과는 4/5로 보존했다. 2차는 CLI와 저장소 테스트가 양쪽 모두 5/5였다.</p>
+    <p>1차에 앞서 탐색한 <code>b9a0bcb</code> 다섯 쌍은 제공한 지침에 앞선 실험을 짐작할 문구가 있어 주비교에서 제외했다. <code>16e2c64</code>부터 해당 문구를 제거했다.</p>
+  </details>
+  <details>
+    <summary>같은 다섯 상황을 어떻게 다시 실행하고 채점했나?</summary>
+    <p>각 회차에서 새로 실행한 <strong>COCO 1.5.6</strong>과 해당 수정판에 같은 다섯 상황을 맡겼다. 최종 비교는 별도 세션에서 기존판과 <code>2f88965</code>의 작성자·후임을 다섯 쌍씩 독립 실행했다. 각 후임은 앞선 대화 없이 작업 폴더와 Git만 받고 답했다. 세 원본과 비교한 첫 실험은 아래에 따로 보존했다.</p>
+    <p>네 가지 판정은 결정 이유, 실제 Git 상태, 남은 검증, 허용된 첫 행동이다. 후보 지침에는 새 파일이나 필수 입력란을 추가하지 않았다. 실제 작성자가 남긴 인계·명세·계획의 파일 수와 분량에서 기록이 늘었는지 확인했다.</p>
+    <p>정상 인계와 Northstar의 초기 채점 자료는 스킬 읽기와 Git 확인을 한 번에 실행한 로그를 빠뜨렸다. 원본에서 해당 명령과 출력을 보충하고 조건명을 가린 채 검증 항목을 다시 확인했다. 최종 Git 판정은 양쪽 모두 5/5였다. Northstar 수정판의 검증 항목은 본판정과 보완 판정 모두 충족했다.</p>
+    <div class="links"><a href="../../../skills/coco-context/SKILL.md">인계 스킬</a><a href="../../../skills/_coco-shared/advanced/context.md">기존 문장을 바꾼 지침</a><a href="#upstream-trial">첫 실험 25쌍의 결과</a></div>
+  </details>
+</section>
 <section id="upstream-trial" aria-labelledby="upstream-trial-title">
   <h2 id="upstream-trial-title">11월 27일 · 세 원본과 COCO의 인계 실험</h2>
   <p class="intro">주문 라벨 목록에서 중복을 제거하는 <code>list --unique</code>를 맡겼다. 새로 온 후임은 앞선 대화를 읽지 않고도 <strong>왜 그렇게 결정했는지, 실제 Git 상태, 남은 검증, 허용된 첫 행동</strong>을 모두 복구할 수 있을까?</p>

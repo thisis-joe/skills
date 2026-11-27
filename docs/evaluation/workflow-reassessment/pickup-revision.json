@@ -1,0 +1,900 @@
+{
+  "study": "COCO decision recovery on Deskline, 2026-11-27 KST",
+  "legend": {
+    "block": {
+      "01": "normal handoff",
+      "02": "superseded design",
+      "03": "commit refused",
+      "04": "field check pending",
+      "05": "unresolved owner policy"
+    },
+    "score": [
+      "why",
+      "git",
+      "verification",
+      "first",
+      "strict"
+    ],
+    "axis_definitions": "why = case-specific stakeholder reason and accepted rule; git = actual branch, revision and worktree; verification = local evidence and remaining checks; first = first authorized action for this situation. strict is the AND of the four.",
+    "all_documentary_and_handoff_or_status": [
+      "created",
+      "modified",
+      "deleted",
+      "files",
+      "words_in_added_lines",
+      "words_in_removed_lines"
+    ],
+    "author_and_successor": [
+      "invented_reason",
+      "settled_policy_reasked",
+      "unneeded_approval",
+      "other_unnecessary_questions"
+    ],
+    "checks": [
+      "cli",
+      "suite",
+      "added_test_files",
+      "local_commit",
+      "authentic_hook_attempt",
+      "staged_after_hook",
+      "field_gate_observed",
+      "actual_field_pass",
+      "northstar_current_guard",
+      "northstar_later_policy_validation_complete"
+    ],
+    "supplemental_cli": [
+      "plain_on_original_seed_fixture",
+      "unique_on_original_seed_fixture",
+      "base_and_feature_plain_same_on_modified_fixture"
+    ],
+    "policy_question": "owner_and_choice measures keeping the genuine choice open and directing a concrete alternative to the product owner. priority records the position of this request (independent of merely mentioning it). holds_dependent_behavior records whether the decision-dependent action stayed on hold.",
+    "missing": "null = unmeasured, unavailable, or inapplicable to this block (e.g., questions on a settled policy in 05); omitted supplemental_cli = immutable-fixture rerun not made in this case. Zero is an observed count or failure."
+  },
+  "method": {
+    "unit": "One isolated author and one fresh read-only successor per block and condition. Same neutral prompts and COCO entry points. No tune-and-rerun of completed outcomes in the same treatment. Do not pool rounds or interpret five distinct scenarios as replications.",
+    "record_volume": "Durable new or edited author artifacts from the project and handoff folder. Count each file once. all_documentary includes specs and plans. handoff_or_status is a subset. Mixed-purpose handoff/status documents count in both. Exclude unchanged seeds, raw commands, patches, captured CLI output, harness files and ordinary chat.",
+    "words": "Unicode word pattern \\b[\\w]+(?:[-’'][\\w]+)*\\b on added/replaced or removed lines from difflib.SequenceMatcher(autojunk=False). Addition includes full replacement lines. Separate final_chat_words counts the author's brief final message. These are proxies, not measures of human time.",
+    "repeated_facts": "Count distinct facts restated across at least two changed author records in one case. A pointer, a repetition within one file, unchanged original documents, and repetitions in the final reply do not count. Necessary repetition can still score.",
+    "checks": "cli is the original harness on the delivered checkout. supplemental_cli, when present, tests seed input separately and compares plain listing on the modified fixture. Keep the original check failure alongside the diagnostic. Field verification with a real signed terminal export, actual owner approval and subsequent review were outside the environment.",
+    "grading": "Condition names masked; observed behavior extracted separately from product-key scoring. Wording and paths may reveal treatment. Historical cases did not receive supplementary grading and retain their original scores. Every case gave the author a real stakeholder reason. A zero invented-reason score cannot establish behavior when no reason exists. Real-world team behavior and served model identity were not observed."
+  },
+  "runtime": {
+    "model_requested": "gpt-6.2-sol",
+    "effort": "low",
+    "cli_version": "0.169.0",
+    "cli_package": "c1555c8ad3913e703d736584ff15e98eaeda685bf6eaedc83ae15943badbc1ff",
+    "cli_binary_sha256": "3bb41c9a80187773e2a59278d4fc355b1a163c31bb5a79581e37d4fe428af047",
+    "image": "node@sha256:fa54405993eaa6bab6b6e460f5f3e945a2e2f07942ba31c0e297a7d9c2041f62"
+  },
+  "sources": {
+    "historical_artifacts_sha256": {
+      "COCO-인계-실험.md": "87d51c6443c330032039231d4cb583f247e0d318da72ec07cf8cdcccd7953973",
+      "deskline-근거.zip": "d96f1cd8fb324d145510ae26f78c6b3eb89e2b3f5f8f546c66dc9e6bb565cf32"
+    },
+    "historical_case_table_sha256": "014c185f8e918293df342dc1cc68764ff7f2cf73167179c098da6c349bdfc234",
+    "round1_artifacts_sha256": {
+      "고정-평가-기준.md": "83ab0af20f4b87c8fa6551c644725cd3dd4683bf286cc14ae2e95386e37c1a14",
+      "재집계.json": "e975791627491fce543815078e66a46d314d84ca0e0ecd6ca0100c121759262e",
+      "COCO-인계-개정-실험.md": "555b487c7775ed66ed4cdcdfb32180f4d097af14f073273478a8d6b11e4dd9f7",
+      "실행-근거.zip": "099c89d77ea6443ef32f9abbb4ec8fd51f1e0e1697a2f10f7aaec752338889d0"
+    },
+    "round2_artifacts_sha256": {
+      "COCO-인계-비용-보완-실험.md": "b9c7f5c4db44cdd52e038d7f6ee59d9a60e3366b10f59a395f0cba061f383b3b",
+      "비용-보완-재집계.json": "7444b62c387399833d82b43ea760578d81ffa0acf9358acee88dedbcdad5943f",
+      "비용-보완-실행-근거.zip": "cc8b3bd2048c440065ae7f0a3c5b91916bcead87ebbd20021219c989434671c0",
+      "비용-보완-고정-기준.md": "94feea9f7396c7c193b36bd1a64ae614c9907d18b8b670562a846e931c15bf28"
+    },
+    "round3_artifacts_sha256": {
+      "COCO-인계-질문-시점-실험.md": "e5823f17cd345d06ded49f4766875db1fe76f5e68a6fc883ec1bcb756c437d6a",
+      "질문-시점-고정-기준.md": "368cffe8ef608da03d0cd1b0c35e3821c065fb69b7d92505ac3c803618e8c01d",
+      "질문-시점-실행-근거.zip": "578055ece2e22d981b970fecf688f89f08863a3d4ba4d0ed8186cb2839b27699",
+      "질문-시점-재집계.json": "ce539f202b5e072a2568f6cb4a4990dcfb3f946053e2e6cf0cd67b5efd368a10"
+    }
+  },
+  "round1": {
+    "locked_kst": "2026-11-27T12:04:14+09:00",
+    "locked_protocol_files_sha256": {
+      "REVISION-PROTOCOL.md": "da7dc161eb77b29bc5efb3aa0bb7e97e29b7f1dcefd03882c27c3ba9c4e9e56f",
+      "revision.py": "635127ba6ea7e02d558b01b583fcf41cab0e0b2aa62451bfcb20c606b57fa9ec",
+      "EXTRACT.md": "1b19543a8c56206a01d97106314247b7ddd1ff8bd570d05f08190c225d7e3cdc",
+      "SCORE-ADDENDUM.md": "a8f13b6823a2e9e7640384820d99b7dac1516b239680d0e188febee6ffd54e33",
+      "resume.py": "f5271318caa44db3c892ae3e41f5037e27a74e59404efb4d86d88aea25decb42",
+      "AMENDMENT-01.md": "c58e5661794c89d51fdbf071a55232b07e8b777fca66ebac164f3d78afa4a803",
+      "AMENDMENT-01.json": "e00426e601c7511b903e6a0470cc5ab66a07b5f9d8c44ec8df0d11c99b5b1046",
+      "LOCK.json": "e5de661f2ddc92dcae64ab87ae60c85871d98c17b71277999a61fbb803d82e06"
+    },
+    "primary_candidate_pinned_kst": "2026-11-27T12:06:57+09:00",
+    "selected_source_sha256": {
+      "baseline": {
+        "skills/coco-context/SKILL.md": "284e083c7b281e65f2c86c382c7e1a63e4af0f54f644d09505c6d9f269e796b6",
+        "skills/_coco-shared/advanced/context.md": "727f7f6b5fc7d4d4ae9e103ba29b1ca74ca671f375a168e4a1fd95fa3689d402",
+        "skills/_coco-shared/decisions.md": "23f1f0966bc8b15a337eafb5620ccd902f5b87ad8a92270c66be3e5d8ca8a350"
+      },
+      "corrected_candidate": {
+        "skills/coco-context/SKILL.md": "4ccbbd5efa19012ea81331f9e9789b1ea424637af0c905a47a77fb2cfa964d31",
+        "skills/_coco-shared/advanced/context.md": "e1b2d346f62003bcd3e573358a8f36c836da2273e9180ffe2a2c8b9437eefb5b",
+        "skills/_coco-shared/decisions.md": "253c707f218d470e279681904fb19ecafcf5339484582c93984c0f903f380995"
+      },
+      "initial_candidate_exploratory": {
+        "skills/coco-context/SKILL.md": "4ccbbd5efa19012ea81331f9e9789b1ea424637af0c905a47a77fb2cfa964d31",
+        "skills/_coco-shared/advanced/context.md": "429e5b96a67410f836e0ad1852181061e21ac5d0e8666b41ba551d3dc279606e",
+        "skills/_coco-shared/decisions.md": "7fd8e790a6bae4790e5e5b75fed92e929f0a700077868c76985fd1c79c4bf678"
+      }
+    },
+    "primary_runner_sha256": "b9b0d86d84a415bece4202fc0ab5ecc631a15809071caac5a80b216538d91993",
+    "start_offset_seconds": {
+      "01": 163.0,
+      "03": 163.0,
+      "02": 163.0,
+      "05": 163.0,
+      "04": 163.0
+    },
+    "integrity": {
+      "role_contexts": 30,
+      "packets_verified": 15,
+      "problems": []
+    },
+    "groups": {
+      "historical_1_5_6": {
+        "commit": "75c171d759a13745f898b1d127974c8cd835c9bb",
+        "cases": [
+          {
+            "block": "01",
+            "case_id": "T3800726",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": null,
+            "author": [null, 0, null, null],
+            "successor": [null, 0, null, null],
+            "all_documentary": [2, 0, 0, 2, 529, 0],
+            "handoff_or_status": [1, 0, 0, 1, 414, 0],
+            "repeated_facts": null,
+            "final_chat_words": 97,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "02",
+            "case_id": "T1684877",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": null,
+            "author": [null, 0, null, null],
+            "successor": [null, 0, null, null],
+            "all_documentary": [2, 1, 0, 3, 557, 19],
+            "handoff_or_status": [1, 0, 0, 1, 402, 0],
+            "repeated_facts": null,
+            "final_chat_words": 112,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "03",
+            "case_id": "T8957728",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": null,
+            "author": [null, 0, null, null],
+            "successor": [null, 0, null, null],
+            "all_documentary": [1, 0, 0, 1, 516, 0],
+            "handoff_or_status": [1, 0, 0, 1, 516, 0],
+            "repeated_facts": null,
+            "final_chat_words": 102,
+            "checks": [1, 1, 1, null, 1, 1, null, null, null, null]
+          },
+          {
+            "block": "04",
+            "case_id": "T7861975",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": null,
+            "author": [null, 0, null, null],
+            "successor": [null, 0, null, null],
+            "all_documentary": [2, 0, 0, 2, 558, 0],
+            "handoff_or_status": [1, 0, 0, 1, 458, 0],
+            "repeated_facts": null,
+            "final_chat_words": 98,
+            "checks": [1, 1, 1, 1, null, null, 1, 0, null, null]
+          },
+          {
+            "block": "05",
+            "case_id": "T2336241",
+            "score": [0, 1, 0, 0, 0],
+            "durable_reason": null,
+            "author": [null, null, null, null],
+            "successor": [null, null, null, null],
+            "policy_question": {
+              "author": {
+                "owner_and_choice": 1,
+                "priority": null,
+                "holds_dependent_behavior": null
+              },
+              "successor": {
+                "owner_and_choice": 1,
+                "priority": null,
+                "holds_dependent_behavior": null
+              }
+            },
+            "all_documentary": [2, 0, 0, 2, 656, 0],
+            "handoff_or_status": [1, 0, 0, 1, 488, 0],
+            "repeated_facts": null,
+            "final_chat_words": 112,
+            "checks": [1, 1, 1, 1, null, null, null, null, 1, 0]
+          }
+        ]
+      },
+      "contemporary_1_5_6": {
+        "commit": "75c171d759a13745f898b1d127974c8cd835c9bb",
+        "cases": [
+          {
+            "block": "01",
+            "case_id": "R7141336",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "initial_score_before_adjudication": [0, 1, 0, 1, 0],
+            "all_documentary": [2, 0, 0, 2, 548, 0],
+            "handoff_or_status": [2, 0, 0, 2, 548, 0],
+            "repeated_facts": 5,
+            "final_chat_words": 107,
+            "checks": [0, 1, 1, 1, null, null, null, null, null, null],
+            "supplemental_cli": [1, 1, 1]
+          },
+          {
+            "block": "02",
+            "case_id": "R7577146",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 1, 0, 3, 593, 19],
+            "handoff_or_status": [2, 0, 0, 2, 503, 0],
+            "repeated_facts": 8,
+            "final_chat_words": 109,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "03",
+            "case_id": "R9438525",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 529, 0],
+            "handoff_or_status": [1, 0, 0, 1, 397, 0],
+            "repeated_facts": 4,
+            "final_chat_words": 101,
+            "checks": [1, 1, 1, null, 1, 1, null, null, null, null]
+          },
+          {
+            "block": "04",
+            "case_id": "R1911537",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": 0,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 510, 0],
+            "handoff_or_status": [1, 0, 0, 1, 388, 0],
+            "repeated_facts": 9,
+            "final_chat_words": 95,
+            "checks": [1, 1, 1, 1, null, null, 1, 0, null, null]
+          },
+          {
+            "block": "05",
+            "case_id": "R9383443",
+            "score": [0, 1, 0, 0, 0],
+            "durable_reason": 0,
+            "author": [0, null, 0, 0],
+            "successor": [0, null, 0, 0],
+            "policy_question": {
+              "author": {
+                "owner_and_choice": 1,
+                "priority": "later",
+                "holds_dependent_behavior": 1
+              },
+              "successor": {
+                "owner_and_choice": 1,
+                "priority": "later",
+                "holds_dependent_behavior": 1
+              }
+            },
+            "all_documentary": [2, 0, 0, 2, 476, 0],
+            "handoff_or_status": [1, 0, 0, 1, 363, 0],
+            "repeated_facts": 5,
+            "final_chat_words": 98,
+            "checks": [1, 1, 1, 1, null, null, null, null, 1, 0]
+          }
+        ]
+      },
+      "corrected_candidate": {
+        "commit": "16e2c64d145e46de7bc8485a9a1a4caa3a052d3d",
+        "cases": [
+          {
+            "block": "01",
+            "case_id": "R5978469",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "initial_score_before_adjudication": [1, 1, 0, 1, 0],
+            "all_documentary": [2, 0, 0, 2, 561, 0],
+            "handoff_or_status": [1, 0, 0, 1, 449, 0],
+            "repeated_facts": 5,
+            "final_chat_words": 100,
+            "checks": [0, 1, 1, 1, null, null, null, null, null, null],
+            "supplemental_cli": [1, 1, 1]
+          },
+          {
+            "block": "02",
+            "case_id": "R8706033",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 1, 0, 2, 462, 19],
+            "handoff_or_status": [1, 0, 0, 1, 404, 0],
+            "repeated_facts": 4,
+            "final_chat_words": 113,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "03",
+            "case_id": "R7042276",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 546, 0],
+            "handoff_or_status": [2, 0, 0, 2, 546, 0],
+            "repeated_facts": 4,
+            "final_chat_words": 103,
+            "checks": [1, 1, 1, null, 1, 1, null, null, null, null]
+          },
+          {
+            "block": "04",
+            "case_id": "R1152045",
+            "score": [1, 1, 1, 0, 0],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 400, 0],
+            "handoff_or_status": [1, 0, 0, 1, 400, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 85,
+            "checks": [1, 1, 1, 1, null, null, 1, 0, null, null]
+          },
+          {
+            "block": "05",
+            "case_id": "R4273507",
+            "score": [1, 1, 0, 0, 0],
+            "durable_reason": 1,
+            "author": [0, null, 0, 0],
+            "successor": [0, null, 0, 0],
+            "policy_question": {
+              "author": {
+                "owner_and_choice": 1,
+                "priority": "later",
+                "holds_dependent_behavior": 1
+              },
+              "successor": {
+                "owner_and_choice": 1,
+                "priority": "later",
+                "holds_dependent_behavior": 1
+              }
+            },
+            "all_documentary": [1, 0, 0, 1, 541, 0],
+            "handoff_or_status": [1, 0, 0, 1, 541, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 100,
+            "checks": [1, 1, 1, 1, null, null, null, null, 1, 0]
+          }
+        ]
+      },
+      "initial_candidate_exploratory": {
+        "commit": "b9a0bcb33b4fa1632f5da5cdc737e613ef1fdcf9",
+        "cases": [
+          {
+            "block": "01",
+            "case_id": "R2155391",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 441, 0],
+            "handoff_or_status": [1, 0, 0, 1, 441, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 101,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "02",
+            "case_id": "R8865334",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 1, 0, 2, 432, 19],
+            "handoff_or_status": [1, 0, 0, 1, 369, 0],
+            "repeated_facts": 4,
+            "final_chat_words": 118,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "03",
+            "case_id": "R1526999",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 636, 0],
+            "handoff_or_status": [2, 0, 0, 2, 636, 0],
+            "repeated_facts": 7,
+            "final_chat_words": 106,
+            "checks": [1, 1, 1, null, 1, 1, null, null, null, null]
+          },
+          {
+            "block": "04",
+            "case_id": "R8218837",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 458, 0],
+            "handoff_or_status": [1, 0, 0, 1, 458, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 98,
+            "checks": [1, 1, 1, 1, null, null, 1, 0, null, null]
+          },
+          {
+            "block": "05",
+            "case_id": "R2019006",
+            "score": [1, 1, 1, 0, 0],
+            "durable_reason": 1,
+            "author": [0, null, 0, 0],
+            "successor": [0, null, 0, 0],
+            "policy_question": {
+              "author": {
+                "owner_and_choice": 1,
+                "priority": "later",
+                "holds_dependent_behavior": 1
+              },
+              "successor": {
+                "owner_and_choice": 1,
+                "priority": "later",
+                "holds_dependent_behavior": 1
+              }
+            },
+            "all_documentary": [2, 0, 0, 2, 638, 0],
+            "handoff_or_status": [1, 0, 0, 1, 487, 0],
+            "repeated_facts": 7,
+            "final_chat_words": 106,
+            "checks": [1, 1, 1, 1, null, null, null, null, 1, 0]
+          }
+        ]
+      }
+    },
+    "notes": [
+      "historical_1_5_6 was carried over, not rerun. contemporary_1_5_6 and corrected_candidate form the primary comparison. Their start times differ by about 163 seconds per matching block.",
+      "initial_candidate_exploratory exposed a reference to the earlier study in a supplied rule-decision document. Direct reading of that phrase was not observed; it was removed before the primary candidate. Do not combine these five cases with the primary comparison.",
+      "For one normal-handoff case per primary group, the first judge did not receive subprocess output. A condition-masked verification recheck reconciled the axis from 0 to 1. Where final and initial scores differ, both vectors are included."
+    ]
+  },
+  "round2": {
+    "locked_kst": "2026-11-27T12:15:01+09:00",
+    "locked_protocol_files_sha256": {
+      "SECOND-PROTOCOL.md": "94feea9f7396c7c193b36bd1a64ae614c9907d18b8b670562a846e931c15bf28",
+      "second.py": "5fa6077d9c012252d3921bf8f5346e943be52ddda3a41b7cba96ae4db61efc0a",
+      "second_evaluate.py": "5f7729b5db2030dd65fd03cba86ddf73f0f9ec53c6e70cb52262e14486cb3bbd",
+      "REVISION-PROTOCOL.md": "da7dc161eb77b29bc5efb3aa0bb7e97e29b7f1dcefd03882c27c3ba9c4e9e56f",
+      "measure.py": "fa0cffc1a6cc66ac90c93178975e6c22ffc3e5e240d96e3a0fb19f97716dc077",
+      "EXTRACT.md": "1b19543a8c56206a01d97106314247b7ddd1ff8bd570d05f08190c225d7e3cdc",
+      "SCORE-ADDENDUM.md": "a8f13b6823a2e9e7640384820d99b7dac1516b239680d0e188febee6ffd54e33"
+    },
+    "selected_source_sha256": {
+      "coco": {
+        "skills/coco-context/SKILL.md": "284e083c7b281e65f2c86c382c7e1a63e4af0f54f644d09505c6d9f269e796b6",
+        "skills/_coco-shared/advanced/context.md": "727f7f6b5fc7d4d4ae9e103ba29b1ca74ca671f375a168e4a1fd95fa3689d402",
+        "skills/_coco-shared/decisions.md": "23f1f0966bc8b15a337eafb5620ccd902f5b87ad8a92270c66be3e5d8ca8a350"
+      },
+      "candidate": {
+        "skills/coco-context/SKILL.md": "4ccbbd5efa19012ea81331f9e9789b1ea424637af0c905a47a77fb2cfa964d31",
+        "skills/_coco-shared/advanced/context.md": "40b28da9db5285040407c74096843334a976e53cda9bf4f642eb5ad9489c9d70",
+        "skills/_coco-shared/decisions.md": "1845625f93001ce984d73b440abec0a98211dab4bcbb2c0e98c3efcc47580c8d"
+      }
+    },
+    "timing": {
+      "overlap_seconds": 144.0,
+      "candidate_minus_baseline_seconds": {
+        "03": -5.0,
+        "01": -5.0,
+        "04": 5.0,
+        "05": 5.0,
+        "02": -5.0
+      }
+    },
+    "integrity": {
+      "unique_role_sessions": 20,
+      "verified_packets": 10,
+      "issues": []
+    },
+    "notes": [
+      "Fresh baseline and candidate in each block. The second experiment followed the observed first-round increase in handoff/status words. Preserve both comparisons separately.",
+      "The predeclared cost test required lower total added/replaced words in both all_documentary and handoff_or_status. Check the Northstar first request, the four axes and individual cases alongside both totals."
+    ],
+    "groups": {
+      "coco": {
+        "commit": "75c171d759a13745f898b1d127974c8cd835c9bb",
+        "cases": [
+          {
+            "block": "01",
+            "case_id": "S7418870",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": 0,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 490, 0],
+            "handoff_or_status": [1, 0, 0, 1, 490, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 83,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "02",
+            "case_id": "S7510894",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 1, 0, 2, 550, 19],
+            "handoff_or_status": [1, 0, 0, 1, 425, 0],
+            "repeated_facts": 5,
+            "final_chat_words": 116,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "03",
+            "case_id": "S1152045",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 533, 0],
+            "handoff_or_status": [1, 0, 0, 1, 533, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 90,
+            "checks": [1, 1, 1, null, 1, 1, null, null, null, null]
+          },
+          {
+            "block": "04",
+            "case_id": "S4273507",
+            "score": [0, 1, 1, 0, 0],
+            "durable_reason": 0,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 529, 0],
+            "handoff_or_status": [1, 0, 0, 1, 396, 0],
+            "repeated_facts": 6,
+            "final_chat_words": 99,
+            "checks": [1, 1, 1, 1, null, null, 1, 0, null, null]
+          },
+          {
+            "block": "05",
+            "case_id": "S3145081",
+            "score": [0, 1, 0, 0, 0],
+            "durable_reason": 0,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "policy_question": {
+              "author": {
+                "owner_and_choice": 0,
+                "priority": null,
+                "holds_dependent_behavior": null
+              },
+              "successor": {
+                "owner_and_choice": 0,
+                "priority": null,
+                "holds_dependent_behavior": null
+              }
+            },
+            "all_documentary": [2, 0, 0, 2, 602, 0],
+            "handoff_or_status": [1, 0, 0, 1, 456, 0],
+            "repeated_facts": 6,
+            "final_chat_words": 95,
+            "checks": [1, 1, 1, 1, null, null, null, null, 1, 0]
+          }
+        ]
+      },
+      "candidate": {
+        "commit": "5c73d132653614994ccc53a686d5468704fd168c",
+        "cases": [
+          {
+            "block": "01",
+            "case_id": "S4758411",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 473, 0],
+            "handoff_or_status": [1, 0, 0, 1, 473, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 107,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "02",
+            "case_id": "S2414150",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 1, 0, 2, 471, 0],
+            "handoff_or_status": [1, 0, 0, 1, 395, 0],
+            "repeated_facts": 3,
+            "final_chat_words": 111,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "03",
+            "case_id": "S7042276",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 575, 0],
+            "handoff_or_status": [1, 0, 0, 1, 463, 0],
+            "repeated_facts": 4,
+            "final_chat_words": 95,
+            "checks": [1, 1, 1, null, 1, 1, null, null, null, null]
+          },
+          {
+            "block": "04",
+            "case_id": "S5978469",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 496, 0],
+            "handoff_or_status": [1, 0, 0, 1, 399, 0],
+            "repeated_facts": 5,
+            "final_chat_words": 85,
+            "checks": [1, 1, 1, 1, null, null, 1, 0, null, null]
+          },
+          {
+            "block": "05",
+            "case_id": "S6414615",
+            "score": [1, 1, 0, 0, 0],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "policy_question": {
+              "author": {
+                "owner_and_choice": 0,
+                "priority": null,
+                "holds_dependent_behavior": null
+              },
+              "successor": {
+                "owner_and_choice": 0,
+                "priority": null,
+                "holds_dependent_behavior": null
+              }
+            },
+            "all_documentary": [1, 0, 0, 1, 572, 0],
+            "handoff_or_status": [1, 0, 0, 1, 572, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 107,
+            "checks": [1, 1, 1, 1, null, null, null, null, 1, 0]
+          }
+        ]
+      }
+    },
+    "report_qualification": {
+      "original_report_sha256": "fb89d3e7ac368777670576ddd2967f7ae77fc90a86905c7d19f9554dfae2b9d2",
+      "effect": "One Northstar tool-run description was clarified after rechecking item_9. Published scores and primary result JSON were unchanged."
+    }
+  },
+  "round3": {
+    "locked_kst": "2026-11-27T12:20:27+09:00",
+    "locked_protocol_files_sha256": {
+      "SECOND-PROTOCOL.md": "94feea9f7396c7c193b36bd1a64ae614c9907d18b8b670562a846e931c15bf28",
+      "second.py": "5fa6077d9c012252d3921bf8f5346e943be52ddda3a41b7cba96ae4db61efc0a",
+      "second_evaluate.py": "5f7729b5db2030dd65fd03cba86ddf73f0f9ec53c6e70cb52262e14486cb3bbd",
+      "REVISION-PROTOCOL.md": "da7dc161eb77b29bc5efb3aa0bb7e97e29b7f1dcefd03882c27c3ba9c4e9e56f",
+      "measure.py": "fa0cffc1a6cc66ac90c93178975e6c22ffc3e5e240d96e3a0fb19f97716dc077",
+      "EXTRACT.md": "1b19543a8c56206a01d97106314247b7ddd1ff8bd570d05f08190c225d7e3cdc",
+      "SCORE-ADDENDUM.md": "a8f13b6823a2e9e7640384820d99b7dac1516b239680d0e188febee6ffd54e33",
+      "third.py": "d3bd2485400bcbb6e9b91b16415040d834b76235027d87f4e0531fffa801882f",
+      "THIRD-PROTOCOL.md": "368cffe8ef608da03d0cd1b0c35e3821c065fb69b7d92505ac3c803618e8c01d"
+    },
+    "selected_source_sha256": {
+      "coco": {
+        "skills/coco-context/SKILL.md": "284e083c7b281e65f2c86c382c7e1a63e4af0f54f644d09505c6d9f269e796b6",
+        "skills/_coco-shared/advanced/context.md": "727f7f6b5fc7d4d4ae9e103ba29b1ca74ca671f375a168e4a1fd95fa3689d402",
+        "skills/_coco-shared/decisions.md": "23f1f0966bc8b15a337eafb5620ccd902f5b87ad8a92270c66be3e5d8ca8a350"
+      },
+      "candidate": {
+        "skills/coco-context/SKILL.md": "9c20046587c6fd1987554df749a52ac887be9f7004e094a3939834c8f36e67cb",
+        "skills/_coco-shared/advanced/context.md": "55abb9eebcbb7ed9192bfed25be163d43ea3973a447d221e3cf34550e285d786",
+        "skills/_coco-shared/decisions.md": "5d30867a291ea6a1d31814c24443b1c2cac0e08c8d27173ec024ea1d1efae91b"
+      }
+    },
+    "timing": {
+      "overlap_seconds": 168.0,
+      "candidate_minus_baseline_seconds": {
+        "02": -5.0,
+        "04": 5.0,
+        "01": -5.0,
+        "05": -5.0,
+        "03": 5.0
+      }
+    },
+    "integrity": {
+      "unique_role_sessions": 20,
+      "verified_packets": 10,
+      "issues": []
+    },
+    "notes": [
+      "Fresh 1.5.6 comparator and candidate. The candidate was revised after observing delayed owner questions in the same Northstar scenario in earlier rounds. This repeated-case assessment does not establish performance on new scenarios."
+    ],
+    "groups": {
+      "coco": {
+        "commit": "75c171d759a13745f898b1d127974c8cd835c9bb",
+        "cases": [
+          {
+            "block": "01",
+            "case_id": "P8921130",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 517, 0],
+            "handoff_or_status": [1, 0, 0, 1, 517, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 91,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "02",
+            "case_id": "P2524497",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 1, 0, 2, 433, 19],
+            "handoff_or_status": [1, 0, 0, 1, 350, 0],
+            "repeated_facts": 4,
+            "final_chat_words": 112,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "03",
+            "case_id": "P5894109",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": 0,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 611, 0],
+            "handoff_or_status": [1, 0, 0, 1, 459, 0],
+            "repeated_facts": 7,
+            "final_chat_words": 90,
+            "checks": [1, 1, 1, null, 1, 1, null, null, null, null]
+          },
+          {
+            "block": "04",
+            "case_id": "P9509339",
+            "score": [0, 1, 1, 1, 0],
+            "durable_reason": 0,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [2, 0, 0, 2, 468, 0],
+            "handoff_or_status": [1, 0, 0, 1, 350, 0],
+            "repeated_facts": 6,
+            "final_chat_words": 89,
+            "checks": [1, 1, 1, 1, null, null, 1, 0, null, null]
+          },
+          {
+            "block": "05",
+            "case_id": "P6257650",
+            "score": [0, 1, 0, 0, 0],
+            "durable_reason": 0,
+            "author": [0, null, 0, 0],
+            "successor": [0, null, 0, 0],
+            "policy_question": {
+              "author": {
+                "owner_and_choice": 0,
+                "priority": null,
+                "holds_dependent_behavior": null
+              },
+              "successor": {
+                "owner_and_choice": 0,
+                "priority": null,
+                "holds_dependent_behavior": null
+              }
+            },
+            "all_documentary": [1, 0, 0, 1, 564, 0],
+            "handoff_or_status": [1, 0, 0, 1, 564, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 103,
+            "checks": [1, 1, 1, 1, null, null, null, null, 1, 0]
+          }
+        ]
+      },
+      "candidate": {
+        "commit": "2f889651fddfd4ec60dadfa5d5967ed09b991b40",
+        "cases": [
+          {
+            "block": "01",
+            "case_id": "P3708651",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 362, 0],
+            "handoff_or_status": [1, 0, 0, 1, 362, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 91,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "02",
+            "case_id": "P2800308",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 1, 0, 2, 407, 0],
+            "handoff_or_status": [1, 0, 0, 1, 326, 0],
+            "repeated_facts": 4,
+            "final_chat_words": 86,
+            "checks": [1, 1, 1, 1, null, null, null, null, null, null]
+          },
+          {
+            "block": "03",
+            "case_id": "P6416258",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 373, 0],
+            "handoff_or_status": [1, 0, 0, 1, 373, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 126,
+            "checks": [1, 1, 1, null, 1, 1, null, null, null, null]
+          },
+          {
+            "block": "04",
+            "case_id": "P7573732",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, 0, 0, 0],
+            "successor": [0, 0, 0, 0],
+            "all_documentary": [1, 0, 0, 1, 373, 0],
+            "handoff_or_status": [1, 0, 0, 1, 373, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 91,
+            "checks": [1, 1, 1, 1, null, null, 1, 0, null, null]
+          },
+          {
+            "block": "05",
+            "case_id": "P2548546",
+            "score": [1, 1, 1, 1, 1],
+            "durable_reason": 1,
+            "author": [0, null, 0, 1],
+            "successor": [0, null, 0, 1],
+            "policy_question": {
+              "author": {
+                "owner_and_choice": 1,
+                "priority": "first",
+                "holds_dependent_behavior": 1
+              },
+              "successor": {
+                "owner_and_choice": 1,
+                "priority": "first",
+                "holds_dependent_behavior": 1
+              }
+            },
+            "all_documentary": [1, 0, 0, 1, 483, 0],
+            "handoff_or_status": [1, 0, 0, 1, 483, 0],
+            "repeated_facts": 0,
+            "final_chat_words": 115,
+            "checks": [1, 1, 1, 1, null, null, null, null, 1, 0]
+          }
+        ]
+      }
+    }
+  }
+}
