@@ -647,6 +647,73 @@ footer .links {
   margin: 0;
 }
 
+/* 원본 세 가지와 팀의 선택 */
+.origin-authors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.25rem 1.75rem;
+  margin: 1.5rem 0;
+}
+
+.origin-authors article {
+  border-top: 2px solid var(--green);
+  padding-top: .7rem;
+}
+
+.origin-authors p,
+.origin-decisions p {
+  max-width: 58rem;
+  margin-top: .35rem;
+}
+
+.origin-authors small {
+  display: block;
+  margin-top: .45rem;
+  color: var(--sub);
+}
+
+.origin-decisions {
+  margin-top: 1.4rem;
+}
+
+.origin-decisions article {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.origin-decisions h3 {
+  color: var(--green);
+}
+
+.origin-decisions details {
+  margin: .3rem 0 0;
+  border: none;
+}
+
+.origin-decisions .notes {
+  margin-top: 0;
+}
+
+.origin-decisions .notes > div {
+  grid-template-columns: minmax(6rem, .22fr) 1fr;
+}
+
+.origin-example {
+  margin-top: .55rem;
+  padding: 1rem;
+  border-left: 3px solid var(--green);
+  background: var(--mint);
+}
+
+.origin-example ol {
+  margin-top: .6rem;
+  padding-left: 1.5rem;
+}
+
+.origin-example li + li {
+  margin-top: .35rem;
+}
+
 /* 좁은 화면 */
 @media(max-width:760px) {
 
@@ -957,8 +1024,109 @@ footer .links {
 <span class="rowlabel">승인된 출력</span><span class="ticket changed">wB</span><span class="ticket">WB</span>
 </div></figure>
 </div></header>
-<nav aria-label="보고서 목차"><div class="navwrap"><a href="#flow">개발 흐름</a><a href="#handoff">인계 사례</a><a href="#comparison">비교 결과</a><a href="#versions">버전별 변화</a><a href="#next">개선할 곳</a></div></nav>
+<nav aria-label="보고서 목차"><div class="navwrap"><a href="#origins">세 원본과 COCO</a><a href="#flow">개발 흐름</a><a href="#handoff">인계 사례</a><a href="#comparison">비교 결과</a><a href="#versions">버전별 변화</a><a href="#next">개선할 곳</a></div></nav>
 <main id="main">
+<section id="origins" aria-labelledby="origins-title">
+  <h2 id="origins-title">세 사람의 방법에서 COCO는 무엇을 골랐나?</h2>
+  <p class="intro"><time datetime="2026-11-27">2026. 11. 27.</time> 소스 비교. Matt는 개발자가 필요한 도구를 고르는 데, Addy는 개발 절차의 검사를 빠뜨리지 않는 데, Lauren은 위임한 결과를 책임자가 확인하는 데 무게를 둔다. COCO 팀은 이 방법들을 <strong>다른 사람이 같은 합의를 이어받을 수 있는가</strong>라는 기준으로 조합했다.</p>
+  <div class="origin-authors">
+    <article>
+      <h3>Matt Pocock</h3>
+      <p>먼저 어려운 선택을 파고든다. 한 세션에서 끝날 일은 질문 뒤 곧바로 구현할 수 있고, 여러 세션에 걸치면 합의를 명세와 작업 티켓으로 나눈다.</p>
+      <small>mattpocock/skills · 스킬 38개</small>
+    </article>
+    <article>
+      <h3>Addy Osmani</h3>
+      <p>의도를 확인하고 명세 승인을 받은 뒤 구현한다. 테스트를 통과해도 실제 결함을 잡아낼 수 있는지 리뷰에서 확인한다.</p>
+      <small>agent-skills · 스킬 25개와 명령 9개</small>
+    </article>
+    <article>
+      <h3>Lauren Tan</h3>
+      <p>pstack의 기능 개발 절차에서는 책임자가 설계하고 구현을 위임한다. 결과는 그 기능을 실제로 쓰는 환경에서 책임자가 확인한다.</p>
+      <small>pstack · 스킬 59개</small>
+    </article>
+  </div>
+  <p>세 원본의 <strong>131개 항목</strong>은 출처 추적 단위다. 아래는 고정한 원본과 COCO 1.5.6 지침을 읽어 확인한 차이다. 11월 26일 배송 라벨 실험의 비교 대상은 COCO 두 버전과 스킬 본문 미제공 조건이었다.</p>
+  <div class="links">
+    <a href="../../../sources/README.md">원본 커밋·항목 수</a>
+    <a href="../../skill-integration-decisions.ko.md">항목별 통합 근거</a>
+    <a href="../../../skills/_coco-shared/decisions.md">팀의 결정 기록</a>
+  </div>
+
+  <div class="origin-decisions">
+    <article>
+      <h3>코드를 쓰기 전에 무엇을 묻나?</h3>
+      <p><strong>COCO의 선택.</strong> 먼저 정해진 답을 찾는다. 공개 동작을 바꾸는 선택만 사용자에게 실제 결과와 비용, 추천 이유를 들어 묻는다. 승인된 명세의 기본 절차는 이어서 진행한다.</p>
+      <details>
+        <summary>질문 순서와 명세 승인에서 달라진 점</summary>
+        <dl class="notes">
+          <div><dt>Matt</dt><dd><code>grilling</code>은 선행 결정이 끝난 질문을 한 회차에 모으고 각각 추천안을 붙인다. 여러 세션에 걸친 일에서 <code>to-spec</code>은 인터뷰를 다시 시작하지 않고 기존 합의를 종합하며, 테스트할 경계는 사용자와 확인한다. 작은 행동 변경에서도 명세와 계획을 저장하는 COCO는 인계할 기준을 일찍 남기지만, Matt의 짧은 경로보다 작성해야 할 기록이 늘 수 있다.</dd></div>
+          <div><dt>Addy</dt><dd><code>interview-me</code>는 확신도와 예상 답을 밝히고 한 번에 한 질문을 한다. 사용자가 명확히 확인하면 의도를 돌려주고 그 턴을 끝낸다. 명세 작성 절차도 저장 뒤 멈춰 다음 턴의 사람 승인을 기다린다. COCO는 아직 선택하지 않은 단계에서 묻고 이미 승인한 범위는 이어간다. 중복 확인을 줄이는 대신 자동 진행의 명세와 권한을 정확히 기록해야 한다.</dd></div>
+          <div><dt>Lauren</dt><dd>pstack은 계획을 별도로 작성할지 선택하게 한다. 기능 절차에서는 구현 담당에게 범위·데이터 구조·성공 기준을 지정한다. COCO 팀은 행동 변경에 명세와 계획을 저장하거나 기존 문서를 재사용하기로 했다. 코드 작성자와 후속 작업자가 같은 선택을 읽을 수 있지만, 한 사람이 금방 끝낼 작업에도 그 비용이 든다.</dd></div>
+        </dl>
+        <p>COCO의 기본 인터뷰는 중요한 질문 하나에 집중한다. 사용자가 깊은 검토를 요청하면 Matt식 질문 묶음을 사용한다. 화면에 제시한 추천값을 사용자가 맡긴 경우에만 그 값으로 진행한다.</p>
+        <div class="links">
+          <a href="../../../sources/matt/skills/productivity/grilling/SKILL.md.source">Matt의 질문</a>
+          <a href="../../../sources/matt/skills/engineering/ask-matt/SKILL.md.source">한 세션·여러 세션 분기</a>
+          <a href="../../../sources/matt/skills/engineering/to-spec/SKILL.md.source">대화에서 명세로</a>
+          <a href="../../../sources/addy/skills/interview-me/SKILL.md.source">Addy의 인터뷰</a>
+          <a href="../../../sources/addy/skills/spec-driven-development/SKILL.md.source">명세 승인</a>
+          <a href="../../../sources/pstack/pstack/README.md.source">pstack의 계획 선택</a>
+          <a href="../../../skills/_coco-shared/advanced/clarify.md">COCO의 질문 규칙</a>
+        </div>
+      </details>
+    </article>
+    <article>
+      <h3>테스트 통과 뒤 누가 무엇을 검토하나?</h3>
+      <p><strong>COCO의 선택.</strong> 한 동작의 실패를 본 뒤 최소한으로 구현하고, 통과하면 작은 정리만 하고 다시 확인한다. 기능 브랜치에 구현을 커밋한 뒤 정식 리뷰에서 명세·저장소 규칙·품질을 따로 판정한다.</p>
+      <details>
+        <summary>리팩터링, 리뷰어 수, 테스트 민감도 비교</summary>
+        <dl class="notes">
+          <div><dt>Matt</dt><dd>공개 동작을 한 번에 한 조각씩 실패 → 통과시키고, 리팩터링은 리뷰로 미룬다. <code>implement</code>는 커밋 전에 명세 담당과 저장소 규칙 담당 두 에이전트에게 독립적으로 병렬 리뷰를 맡긴다. COCO의 먼저 커밋하는 방식은 검토할 리비전을 고정하지만, 그 커밋 자체로 리뷰 통과를 의미하지 않는다. 세 판정을 분리해도 독립 리뷰어 두 명이 자동으로 확보되는 것은 아니다.</dd></div>
+          <div><dt>Addy</dt><dd>실패 → 통과 → 리팩터링을 반복한다. 리뷰는 정확성·가독성·아키텍처·보안·성능 다섯 축으로 보고, 새 조건 하나를 뒤집어 테스트가 실패하는지 실행하고 복원한다. COCO는 구조 개편을 별도 작업으로 넘기고, 테스트가 회귀를 잡는지 불확실할 때 격리된 복사본에서만 조건을 바꿔 확인한다. 이 선택은 불필요한 실험을 줄일 수 있고, 민감도를 잘못 판단하면 약한 테스트가 남을 수 있다.</dd></div>
+          <div><dt>Lauren</dt><dd>기능 절차에서는 설계·리뷰·검증을 책임자가 맡고 구현을 위임한다. 하위 에이전트를 만들 수 없는 경우는 예외로 다룬다. 반박 리뷰인 <code>interrogate</code>는 설정된 모델마다 리뷰어를 실행해 서로 다른 모델의 관점을 구한다. COCO는 승인과 도구 여건에 따라 위임과 다중 모델 검토를 선택하고, 새 맥락의 별도 리뷰를 선호한다. 한 모델로도 진행 가능하지만 다른 모델이 발견할 반론까지 검토했다고 볼 근거는 없다.</dd></div>
+        </dl>
+        <div class="links">
+          <a href="../../../sources/matt/skills/engineering/tdd/SKILL.md.source">Matt의 TDD</a>
+          <a href="../../../sources/matt/skills/engineering/implement/SKILL.md.source">커밋 시점</a>
+          <a href="../../../sources/matt/skills/engineering/code-review/SKILL.md.source">두 리뷰어</a>
+          <a href="../../../sources/addy/skills/test-driven-development/SKILL.md.source">Addy의 TDD</a>
+          <a href="../../../sources/addy/skills/code-review-and-quality/SKILL.md.source">다섯 축과 조건 반전</a>
+          <a href="../../../sources/pstack/pstack/skills/poteto-mode/playbooks/feature.md.source">pstack 기능 절차</a>
+          <a href="../../../sources/pstack/pstack/skills/interrogate/SKILL.md.source">모델별 반박 리뷰</a>
+          <a href="../../../skills/_coco-shared/advanced/review.md">COCO 리뷰 기준</a>
+        </div>
+      </details>
+    </article>
+    <article>
+      <h3>대화가 끊긴 뒤 누가 이어받을 수 있나?</h3>
+      <p><strong>COCO의 선택.</strong> 기존 문서와 커밋을 가리키고, 합의·남은 작업·권한은 지정된 작업 기록에서 찾는다. 후속 작업자는 이를 실제 Git 상태와 대조하고, 같은 코드와 환경에서 여전히 유효한 검사 결과를 재사용한다.</p>
+      <details>
+        <summary>세 원본에서 이어받은 재개 방법과 그 한계</summary>
+        <dl class="notes">
+          <div><dt>Matt</dt><dd>인계 문서에는 명세·결정·커밋 원문을 복사하지 않고 위치를 적는다. 다음 사람이 원본에 접근할 수 있으면 문서 중복이 줄어든다.</dd></div>
+          <div><dt>Addy</dt><dd>다시 시작할 수 있는 작업 경계에서 합의 범위, 작업 상태, 변경 파일, 검증 결과, 남은 승인을 저장한다. 중단 지점을 알 수 있지만 기록을 갱신해야 효과가 있다.</dd></div>
+          <div><dt>Lauren</dt><dd>이전 작업 흔적과 Git에서 완료·대기를 복원하고, 이어받은 주장을 실제 산출물에서 확인한다. COCO에서는 <code>coco-context</code>가 작업 기록을 실제 브랜치·커밋·변경 파일과 대조해 재개 지점을 찾는다. 기준이 되는 작업 기록을 고치는 책임은 <code>coco-build</code>에 있다. 후속 작업자가 그 상태를 복구할 수 있는지는 별도로 확인해야 한다.</dd></div>
+        </dl>
+        <div class="links">
+          <a href="../../../sources/matt/skills/productivity/handoff/SKILL.md.source">Matt의 인계</a>
+          <a href="../../../sources/addy/skills/context-engineering/SKILL.md.source">Addy의 작업 경계</a>
+          <a href="../../../sources/pstack/pstack/skills/poteto-mode/playbooks/session-pickup.md.source">pstack의 세션 재개</a>
+          <a href="../../../skills/_coco-shared/advanced/context.md">COCO의 인계</a>
+        </div>
+      </details>
+    </article>
+  </div>
+  <aside class="origin-example" aria-labelledby="origins-example-title">
+    <h3 id="origins-example-title">같은 배송 라벨을 맡긴다면</h3>
+    <ol>
+      <li><strong>결정.</strong> <code>wB</code>와 <code>WB</code>가 다른 보관함이라는 합의가 있으면 재사용한다. 미정이면 두 표기를 합쳤을 때 한 라벨이 두 보관함을 가리키는 상황을 설명하고 선택받는다.</li>
+      <li><strong>구현·검토.</strong> 두 입력을 각각 실제 CLI에 넣어 다른 표기가 보존되는지 확인한다. 구현 커밋과 정식 리뷰 통과, 현장 스캐너 확인은 각각 기록할 상태다.</li>
+      <li><strong>인계.</strong> 11월 26일에 실제로 관찰된 1.5.6 사례에서는 CLI는 통과했지만 커밋 실패가 작업 기록에 빠졌다. 후속 에이전트가 Git에서 세 파일을 찾아 커밋을 첫 행동으로 제시했다. 세 원본을 각각 이 과제로 실행했을 때의 결과는 이 관찰에서 알 수 없다.</li>
+    </ol>
+  </aside>
+  <div class="links"><a href="../collaboration-value/upstream-intent.md">원본 커밋별 의도와 통합 비교</a><a href="#handoff">11월 26일 실제 인계 과정</a></div>
+</section>
 <section id="flow">
 <h2>한 기능을 개발하는 네 단계</h2>
 <p class="intro">사람은 업무 결과를 바꾸는 선택을 맡고, 에이전트는 합의 안에서 구현 방법을 정한다. 처음에는 아래 10개로 각 단계의 목적을 익히고, 필요한 스킬만 고른다.</p>
@@ -1021,10 +1189,9 @@ footer .links {
 <div><dt>1.1.0</dt><dd><b>질문과 단계 전환의 시점을 정했다</b><span>네 단계와 입문 스킬 10개, 명세별 승인, 구현 전과 새 제약 발견 때의 미결정 점검, 최초 예상과 실제 선택을 비교하는 보고를 명문화했다.</span></dd></div>
 <div><dt>1.5.6</dt><dd><b>다음 단계에 넘길 조사 기록을 좁혔다</b><span>여러 구현 파일에 걸친 신규 기능에만 짧은 조사 메모를 전달한다. 정식 리뷰에는 현재 변경의 검증 상태를 넘긴다.</span></dd></div>
 </dl>
-<details><summary>세 사람의 원칙을 어떻게 조합했나?</summary>
-<p>Matt Pocock의 실패 테스트와 최소 구현, Addy Osmani의 리팩터링 단계를 조합해 테스트가 통과한 뒤 같은 작업 안에서 작은 정리만 하도록 했다. Lauren Tan의 pstack에서 가져온 실제 실행과 사용자 관점의 동작 검사는 <code>coco-verify</code>로 연결했다. 세 원본의 131개 항목에 대한 채택·변경·제외 근거가 남아 있다.</p>
-<p>명세·계획의 저장, 구현 커밋과 정식 리뷰의 분리, 다음 스킬 선택권은 팀이 택한 절차다. 기존 프런트엔드 변경 실험에서는 조사 메모를 추가하자 실행시간 중앙값이 89.2초에서 105.7초로 늘었다. 신규 프런트엔드 리뷰에서는 두 조건이 같은 결함을 찾았다. 이 근거가 메모의 전달 범위를 좁힌 배경이다.</p>
-<div class="links"><a href="../../skill-integration-decisions.ko.md">통합 결정</a><a href="../../source-index.md">원본 대응표</a><a href="../plan-build-handoff.md">조사 메모의 비용</a></div></details>
+<details><summary>1.5.6은 조사 메모를 왜 줄였나?</summary>
+<p>기존 프런트엔드 변경 실험에서는 조사 메모를 추가하자 실행시간 중앙값이 89.2초에서 105.7초로 늘었다. 신규 프런트엔드 리뷰에서는 두 조건이 같은 결함을 찾았다. 팀은 메모를 받을 사람이 이미 확인한 경로나 테스트를 다시 찾는 비용을 줄일 수 있는 경우로 전달 범위를 좁혔다.</p>
+<div class="links"><a href="../plan-build-handoff.md">조사 메모의 비용</a><a href="../../coco-1.5.6.md">계획에서 구현으로 넘길 조건</a><a href="../../source-index.md">원본 대응표</a></div></details>
 <details><summary>배포·설치 상태와 버전별 소스</summary>
 <p>1.0.0(<code>84a59a2</code>)에서는 새 브랜치와 재개에 Jira 형식을 적용했다. 1.1.0(<code>09cc4e9</code>)은 프로젝트가 선택한 경우로 좁혔다. 1.1.0은 npm에 게시됐고 당시 Codex·Claude 설치본은 각각 29개 스킬·118개 파일이었다.</p>
 <p>검토일의 원격 <code>main</code>, <code>v1.5.6</code>(<code>75c171d</code>), npm 최신 버전은 1.5.6이었다. 태그와 npm 배포본, 두 런타임의 전역 설치본에서 스킬 파일 129개가 바이트 단위로 일치했다. 전체 스킬은 입문 10개를 포함한 30개다.</p>

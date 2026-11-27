@@ -20,6 +20,26 @@
 
 ## 기능 하나에서 누가 무엇을 하나
 
+### 같은 기능에서 세 원본의 선택이 갈리는 순간
+
+2026-11-27 추가 대조. 기준은 COCO 1.5.6이 통합할 때 고정한 원본이다. Matt Pocock의 스킬 38개, Addy Osmani의 스킬 25개와 명령 9개, Lauren Tan의 pstack 스킬 59개, 총 131개 항목을 추적한다. 대응표의 67개 조정·49개 흡수·15개 참고 분류는 어느 기능에 출처가 있는지 알려 준다. 각 항목의 실행 빈도나 기여율은 이 숫자로 구할 수 없다. [고정 리비전과 범위](../../../sources/README.md) · [131개 항목의 채택·조정·제외 사유](../../skill-integration-decisions.ko.md)
+
+| 원본 | 원본에서 특히 공들인 부분 | COCO에서 달라지는 기본 동작과 대가 |
+|---|---|---|
+| **Matt Pocock** | 개발자가 필요한 작은 도구를 조합한다. 한 세션에 끝낼 기능은 대화에서 바로 구현으로 가고, 여러 세션에 걸치면 명세와 의존 관계가 있는 티켓으로 나눈다. 리뷰는 명세 담당과 저장소 표준 담당이 별도 문맥에서 동시에 수행한다. | COCO는 작은 동작 변경에도 저장된 명세와 계획을 사용하고, 자체 점검·구현 커밋 뒤에 정식 리뷰를 받는다. 동료가 검토할 리비전과 합의를 찾기 쉬운 구조다. 개인 작업의 짧은 경로는 길어지고, 명세·표준에 별도 판정을 내려도 원본처럼 두 독립 리뷰어가 투입됐다는 보장은 없다. [원본 경로 선택](../../../sources/matt/skills/engineering/ask-matt/SKILL.md.source) · [원본 리뷰](../../../sources/matt/skills/engineering/code-review/SKILL.md.source) |
+| **Addy Osmani** | 명세·작은 작업·실패 테스트·검토·출시에 구체적인 통과 조건을 둔다. 명세 작성 절차에서는 저장 직후 멈춰 다음 턴에 승인을 받는다. 한편 이미 계획이 승인된 자동 구현에서는 테스트와 개별 커밋을 연속 진행할 수 있다. | COCO는 이미 선택한 단계의 승인을 재사용하고 명세 하나의 자동 진행에 리뷰·실행 검증·수정 커밋을 포함한다. 정식 리뷰에서는 Addy의 정확성·가독성·구조·보안·성능을 품질 판정에 포함한다. 원본은 변경한 조건 하나를 반대로 바꿔 테스트가 실제로 실패하는지 검사한다. COCO의 리뷰는 테스트가 결함을 잡을지 불확실할 때만 별도 복사본에서 그 검사를 요청한다. 평소 비용이 줄지만 자신 있게 잘못 판단한 테스트는 그 검사를 건너뛸 수 있다. [원본 명세](../../../sources/addy/skills/spec-driven-development/SKILL.md.source) · [원본 리뷰](../../../sources/addy/skills/code-review-and-quality/SKILL.md.source) · [COCO 리뷰](../../../skills/_coco-shared/advanced/review.md#independent-axes) |
+| **Lauren Tan · pstack** | 신규 기능 플레이북에서 리드는 설계·판단을 맡고 구현을 위임한다. 작업자에게 파일 범위·데이터 형태·성공 조건을 준다. 구현은 실제 결과물에서 확인하고, 논쟁적인 결론은 서로 다른 모델이 반박한다. 별도 계획 작성은 선택 사항이다. | COCO는 실제 결과 검증과 중요한 설계 대안 비교를 보존한다. 위임이나 여러 모델을 쓸 수 없으면 순차적으로도 진행하고, 리뷰 독립성이 부족하면 이를 알린다. Codex·Claude 환경에서 같은 절차를 적용할 수 있지만, 한 모델이 두 번 검토할 때는 여러 모델이 서로의 맹점을 지적한 것과 같은 근거를 얻지 못한다. 동작 변경에 명세·계획을 남기기로 한 쪽은 COCO 팀이다. [pstack 기능 개발](../../../sources/pstack/pstack/skills/poteto-mode/playbooks/feature.md.source) · [반박 리뷰](../../../sources/pstack/pstack/skills/interrogate/SKILL.md.source) · [계획에 대한 원저자의 설명](../../../sources/pstack/pstack/README.md.source) |
+
+배송 라벨의 `wB`와 `WB`를 예로 들면 세 가지 결합이 보인다.
+
+1. **코드를 쓰기 전.** Matt의 `to-spec`은 이미 나눈 대화를 합의문으로 만들고, Addy의 `interview-me`는 의도가 정해지지 않았을 때 한 가지 질문과 추천안으로 좁힌다. COCO는 명세에 두 보관함을 구분한다는 답이 있으면 구현으로 넘어간다. 답이 없으면 “대문자로 합치면 어느 보관함인지 알 수 없는데, 입력 표기를 유지할까요?”라고 묻는다. 사용자가 깊은 검토를 요청하면 Matt식으로 선행 답이 정해진 질문들을 한 회차에 모은다. [Matt 명세](../../../sources/matt/skills/engineering/to-spec/SKILL.md.source) · [Addy 인터뷰](../../../sources/addy/skills/interview-me/SKILL.md.source) · [COCO 질문 절차](../../../skills/_coco-shared/advanced/clarify.md#focused-interview)
+2. **구현이 통과한 직후.** Matt는 공개 인터페이스에서 한 동작을 실패시키고 최소 구현하며 리팩터링은 리뷰로 미룬다. Addy는 테스트 통과 뒤 리팩터링까지 한 주기에 넣는다. COCO에서는 CLI에 `wB`를 넣어 원래 대소문자가 나오는지 먼저 확인하고, 녹색이 되면 같은 작업 안에서 이름·중복을 작게 정리해 다시 검사한다. 모듈 구조까지 바꾸려면 별도 작업으로 분리한다. Lauren의 실제 결과 검증까지 적용하면 CLI는 통과로, 현장에 있는 스캐너는 실행 검증 대기로 남는다. [Matt TDD](../../../sources/matt/skills/engineering/tdd/SKILL.md.source) · [Addy TDD](../../../sources/addy/skills/test-driven-development/SKILL.md.source) · [pstack 실제 검증](../../../sources/pstack/pstack/skills/principle-prove-it-works/SKILL.md.source)
+3. **사람이 바뀔 때.** Matt는 이미 있는 명세·ADR·커밋을 다시 쓰지 않고 다음 사람이 따라갈 위치를 남긴다. Addy는 재시작할 때 필요한 합의·변경 파일·검증·미결 승인을 저장한다. Lauren의 후임자는 그 기록을 원래 목표·실제 산출물과 대조한다. COCO에서는 작업 기록을 열고 현재 Git·검증 결과와 대조한 뒤, 공식 완료 상태의 수정은 구현 담당이 맡는다. 앞의 라벨 과제에서는 이 세 동작 중 기록 갱신이 빠졌고, 후임자의 Git 대조가 이를 발견했다. [세 인계 원본 대조](../collaboration-value/upstream-intent.md#handoff-and-resumption) · [COCO 재개 절차](../../../skills/_coco-shared/advanced/context.md#task-pickup)
+
+**COCO가 가장 잘 설명하는 것은 여러 사람이 이어 맡을 때의 책임이다.** 무엇이 아직 사용자 결정인지, 어떤 커밋을 리뷰해야 하는지, 어떤 실행 확인을 다음 사람이 해야 하는지 한 흐름에서 찾을 수 있다. **가장 크게 양보한 것은 원본 특유의 강제력과 간결함이다.** 한 사람의 짧은 수정을 위한 경로, 매번 테스트를 일부러 깨뜨려 보는 리뷰, 여러 모델의 독립적 이견 중 어느 것이 중요한지는 작업에 따라 다르다. 기존 5/5·4/5·5/5 인계 실험은 과거 COCO 실험판·배포 0.2.0·본문 미제공을 비교했다. 세 원본과의 차이는 그 수치로 판정할 수 없다. [과거 실험의 비교 범위](../collaboration-value/report.md#what-the-three-originals-mean-here)
+
+### 단계별 산출물과 승인
+
 | 단계 | 입문 스킬 | 작업자가 받을 결과와 결정 시점 |
 |---|---|---|
 | 요구사항 정리 | `coco-clarify`, `coco-spec`, `coco-plan` | 예를 들어 `wB`와 `WB`가 같은 선반인지에 따라 오배송이 달라진다. 명세에 답이 있으면 재사용한다. 없으면 두 선택의 동작·비용과 추천 이유를 보여주고 답을 받는다. 이미 정한 기능은 기존 명세와 계획을 이어 쓴다. |
