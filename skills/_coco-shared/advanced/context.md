@@ -29,14 +29,14 @@ Fixed token percentages/file counts are hints, not proof that context is safe. N
 
 ## Task pickup
 
-1. Read the named trail's overview/latest state, then only the decisions needed to understand the stop point.
+1. Read the latest task state and follow the decision sources that explain the behavior being handed over.
 2. Inspect current branch/worktree, base/HEAD, dirty paths, actual commits and selected diff. Reconcile them with spec/task state and existing evidence.
-3. Separate accepted decisions, completed work, work in flight and pending blockers. Locate the first incomplete dependency-ready task.
+3. Distinguish settled choices, completed and unfinished work, and what depends on an open decision. Reuse settled answers.
 4. If commit succeeded before the status update, verify that commit's contents/evidence and prepare the exact reconciliation for build; do not write completion status from the context phase or duplicate the work/commit.
 5. Reuse evidence only for unchanged relevant code/environment and matching checks. Recheck moved state or unsupported inherited claims without restarting every successful experiment.
-6. Route the remaining action: execute, verify, review, ship a recommendation, or investigate the failed run.
+6. When a material choice still gates the requested outcome, lead the reply with the question for its owner and the concrete outcomes to choose between. Name the check that will depend on the answer. Independent authorized work can proceed meanwhile. Otherwise lead with the next permitted action.
 
-Output: inherited state, anything rechecked and why, exact resume point and remaining outcome. A stale checkbox or prior self-report is insufficient proof.
+In the pickup reply, explain the governing choice and its documented reason together, citing the source. If the reason is missing, say so without guessing. Give the verified state, remaining checks and exact resume point. Use the reply itself.
 
 Context owns inspection and the handoff packet. Build owns the authoritative completion-state write.
 If the user has authorized implementation resumption, continue directly in the build phase using this
@@ -66,7 +66,7 @@ Adjacent work stays out unless it blocks the named topic. Stop when the scoped t
 
 Carry the [workflow](../workflow.md) spec identity, stage/skill, manual or automatic basic mode, selections, specialist opt-ins and pending decisions. Reconcile implementation commits separately from formal review/runtime completion. Basic automatic mode ends before push and never migrates to another spec.
 
-Save a handoff outside the repository by default unless the user specifies a durable project destination. Include accepted goal/scope, current task/resume point, branch/base/dirty state, constraints/authorization, evidence, unresolved decisions and suggested integrated procedures.
+Save a handoff outside the repository by default unless the user specifies a durable project destination. Include the agreed scope, resume point, branch/base/dirty state, authority, evidence, open choices and suggested procedures. In the existing decision sentence, point to the recorded reason for the behavior. If the reason was given only in conversation, use that sentence to preserve it in place of implementation recap.
 
 For an active askme exploration or quiz, also retain concepts with their work relevance, unresolved user questions, source/revision pointers, conversation mode and any pending quiz question. A compaction summary is incomplete evidence; recover only missing, session-linked context under askme's opening bound, never a history sweep. This adds no automatic file write.
 
