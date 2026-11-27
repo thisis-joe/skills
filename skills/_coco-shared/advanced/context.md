@@ -34,7 +34,7 @@ Fixed token percentages/file counts are hints, not proof that context is safe. N
 3. Distinguish settled choices, completed and unfinished work, and what depends on an open decision. Reuse settled answers.
 4. If commit succeeded before the status update, verify that commit's contents/evidence and prepare the exact reconciliation for build; do not write completion status from the context phase or duplicate the work/commit.
 5. Reuse evidence only for unchanged relevant code/environment and matching checks. Recheck moved state or unsupported inherited claims without restarting every successful experiment.
-6. When a material choice still gates the requested outcome, lead the reply with the question for its owner and the concrete outcomes to choose between. Name the check that will depend on the answer. Independent authorized work can proceed meanwhile. Otherwise lead with the next permitted action.
+6. When a material choice still gates the requested outcome, lead the reply with the question for its owner and the concrete outcomes to choose between. Identify what depends on the answer, including any affected acceptance check. Independent authorized work can proceed meanwhile. Otherwise lead with the next permitted action.
 
 In the pickup reply, explain the governing choice and its documented reason together, citing the source. If the reason is missing, say so without guessing. Give the verified state, remaining checks and exact resume point. Use the reply itself.
 
