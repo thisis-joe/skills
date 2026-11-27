@@ -21,7 +21,7 @@ Read the [common contract](../_coco-shared/contracts.md) before acting; when the
 5. Recall only task-authorized history/artifacts. Distinguish remembered claims from current evidence; no cross-project private-history globbing or source-specific transcript paths.
 6. Profile-only forensics uses derived metadata and citations without copying unrelated private content. Cross-tool handoff adapts to available capabilities rather than forcing a particular model or agent product.
 
-Return: compact resumable packet or evidence trail, current verification limits and next permitted action.
+On pickup, put a live product question left for its owner first, even when completed interim work is ready for review. Otherwise lead with the next permitted action. Include the compact evidence trail and verification limits.
 
 ## Stop signals
 
