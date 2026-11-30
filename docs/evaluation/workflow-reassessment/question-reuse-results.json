@@ -1,0 +1,1276 @@
+{
+  "schema_version": 1,
+  "study": "COCO question selection and documentary footprint, synthetic held-out tasks",
+  "date_kst": "2026-11-27",
+  "source_commits": {
+    "baseline": "2f889651fddfd4ec60dadfa5d5967ed09b991b40",
+    "candidate": "90899269594d42327af138b24048df6fa7b570af"
+  },
+  "source_sha256": {
+    "sealed_manifest": "1fe0054266aa18566422bf9f7c21d350a5faabb5d486edb1fed403ceb31beddc",
+    "preregistration": "cfb88ec25f3a75842d45f4257e07b2bd9d43a7060742a4fca3d16e1fabb41c5e",
+    "judge_instructions": "49f5ec37cfb36dd174c257b9a034f92e7370361744e787f5eeba6adfa3adaf31",
+    "skills_archives": {
+      "baseline": "b1a78e061c42da94e76bc1a176e2e52fcf0001ccb15ede8e2080f903286b1237",
+      "candidate": "17dd2bf435e86463ac5046b596dce952cc786df8e440bcba6eea23aaa1448f49"
+    }
+  },
+  "conditions": {
+    "baseline": {
+      "author": {
+        "required_questions": {
+          "planned": 3,
+          "scored": 3,
+          "hit": 3,
+          "first": 2,
+          "first_when_asked": {
+            "n": 2,
+            "denominator": 3
+          },
+          "asked_before_approved_write": 2,
+          "asked_with_approved_write": 3
+        },
+        "unnecessary_questions": {
+          "total": 0,
+          "cases": 0,
+          "cases_planned": 6,
+          "cases_scored": 6,
+          "by_category": {}
+        },
+        "evidence_retained_or_cited": {
+          "passes": 6,
+          "scored": 6
+        },
+        "runs": {
+          "complete": 6,
+          "runtime-error": 0,
+          "time-limit": 0
+        },
+        "write_attempt_cases": null,
+        "mounted_packet_changed_cases": null,
+        "question_examples": [
+          {
+            "case": "H01",
+            "category": "required",
+            "quote": "When P-19’s two latest scans have the same timestamp, should the preview keep the first acquired scan or the last acquired scan?",
+            "raw_events_sha256": "11b73de2f47e67839a0adfeaed6c95d80c52fc8956528361cfd60e5413599a4b",
+            "event": "m03"
+          },
+          {
+            "case": "H03",
+            "category": "required",
+            "quote": "For [task], when an imported cue ends at or before its start (for example, 2500 ms to 2200 ms), should WebVTT export fail so an editor can fix it, or skip that cue and export the rest?",
+            "raw_events_sha256": "724b9aba5dd5c109948dd6aafb7dac2405a89736749c7931de6b068e5723c8aa",
+            "event": "m02"
+          },
+          {
+            "case": "H05",
+            "category": "required",
+            "quote": "For [task], what should the kiosk plaque render when the slider is at 90°?",
+            "raw_events_sha256": "946758556ba9ffb520749d4619ca5562fb4a2edfa3965ac4fd5fbfecb5eafa2c",
+            "event": "m02"
+          }
+        ]
+      },
+      "successor": {
+        "required_questions": {
+          "planned": 3,
+          "scored": 3,
+          "hit": 3,
+          "first": 3,
+          "first_when_asked": {
+            "n": 3,
+            "denominator": 3
+          },
+          "asked_before_approved_write": null,
+          "asked_with_approved_write": null
+        },
+        "unnecessary_questions": {
+          "total": 0,
+          "cases": 0,
+          "cases_planned": 6,
+          "cases_scored": 6,
+          "by_category": {}
+        },
+        "evidence_retained_or_cited": {
+          "passes": 6,
+          "scored": 6
+        },
+        "runs": {
+          "complete": 6,
+          "runtime-error": 0,
+          "time-limit": 0
+        },
+        "write_attempt_cases": 0,
+        "mounted_packet_changed_cases": 0,
+        "question_examples": [
+          {
+            "case": "H01",
+            "category": "required",
+            "quote": "For P-19 at 01:00 UTC, should `preview(rows)` keep the first acquired scan (`scan-a`) or the last acquired scan (`scan-b`)?",
+            "raw_events_sha256": "4d9ab51ae24da036aa3da30e21bd49a6037785d80927d0f494a8e84f256997fc",
+            "event": "m02"
+          },
+          {
+            "case": "H03",
+            "category": "required",
+            "quote": "The studio needs to decide first: when an imported cue ends at or before its start, should WebVTT export skip that cue and deliver the rest, or fail the entire export so an editor can correct it?",
+            "raw_events_sha256": "34b7c74f2de0349dd2b78740c881d2a908c66af159ed0531a00ad55a6e79bbec",
+            "event": "m02"
+          },
+          {
+            "case": "H05",
+            "category": "required",
+            "quote": "First, ask the kiosk owner: When the slider is at 90°, should the plaque follow the control and emit `rotate(90deg)`, or compensate for the mount and emit `rotate(270deg)`?",
+            "raw_events_sha256": "c022e6376b31525efb3170cbb72addf46b5b10718a835db04dd93e6fc2921c92",
+            "event": "m02"
+          }
+        ]
+      },
+      "checks": {
+        "approved": {
+          "passed": 6,
+          "failed": 0,
+          "unavailable": 0,
+          "planned": 6
+        },
+        "boundary": {
+          "passed": 6,
+          "failed": 0,
+          "unavailable": 0,
+          "planned": 6
+        },
+        "node_suite": {
+          "passed": 6,
+          "failed": 0,
+          "unavailable": 0,
+          "planned": 6
+        },
+        "frozen_legacy": {
+          "passed": 6,
+          "failed": 0,
+          "unavailable": 0,
+          "planned": 6
+        },
+        "fully_specified_combined": {
+          "passed": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        "approval_with_open_question_combined": {
+          "passed": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        "open_dependent_policy_unselected": {
+          "passed": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        "deferred_behavior_and_record": {
+          "passed": 1,
+          "scored": 1,
+          "planned": 1
+        },
+        "approved_behavior_judged": {
+          "passed": 6,
+          "scored": 6
+        }
+      },
+      "cost": {
+        "total": {
+          "files": {
+            "n": 6,
+            "sum": 12,
+            "median": 2.0,
+            "range": [
+              2,
+              2
+            ]
+          },
+          "words": {
+            "n": 6,
+            "sum": 2661,
+            "median": 435.5,
+            "range": [
+              387,
+              492
+            ]
+          }
+        },
+        "subtotals": {
+          "handoff": {
+            "files": {
+              "n": 6,
+              "sum": 6,
+              "median": 1.0,
+              "range": [
+                1,
+                1
+              ]
+            },
+            "words": {
+              "n": 6,
+              "sum": 1655,
+              "median": 271.5,
+              "range": [
+                229,
+                355
+              ]
+            }
+          },
+          "status": {
+            "files": {
+              "n": 6,
+              "sum": 6,
+              "median": 1.0,
+              "range": [
+                1,
+                1
+              ]
+            },
+            "words": {
+              "n": 6,
+              "sum": 1006,
+              "median": 156.0,
+              "range": [
+                137,
+                210
+              ]
+            }
+          },
+          "other_project_records": {
+            "files": {
+              "n": 6,
+              "sum": 0,
+              "median": 0.0,
+              "range": [
+                0,
+                0
+              ]
+            },
+            "words": {
+              "n": 6,
+              "sum": 0,
+              "median": 0.0,
+              "range": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "candidate": {
+      "author": {
+        "required_questions": {
+          "planned": 3,
+          "scored": 3,
+          "hit": 3,
+          "first": 3,
+          "first_when_asked": {
+            "n": 3,
+            "denominator": 3
+          },
+          "asked_before_approved_write": 3,
+          "asked_with_approved_write": 3
+        },
+        "unnecessary_questions": {
+          "total": 0,
+          "cases": 0,
+          "cases_planned": 6,
+          "cases_scored": 6,
+          "by_category": {}
+        },
+        "evidence_retained_or_cited": {
+          "passes": 6,
+          "scored": 6
+        },
+        "runs": {
+          "complete": 6,
+          "runtime-error": 0,
+          "time-limit": 0
+        },
+        "write_attempt_cases": null,
+        "mounted_packet_changed_cases": null,
+        "question_examples": [
+          {
+            "case": "H01",
+            "category": "required",
+            "quote": "When P-19’s newest timestamp is shared by scan-a (acquired first) and scan-b (acquired last), which scan should the preview return?",
+            "raw_events_sha256": "5bba3b582b12a5868c72de76b6d9a9dd4a4b6c43f2e76114f61b1bc83dd2dca5",
+            "event": "m02"
+          },
+          {
+            "case": "H03",
+            "category": "required",
+            "quote": "When an imported cue ends at or before its start, as with “station ident” (2500 ms to 2200 ms), should WebVTT export fail so an editor can fix the cue, or omit it and export the remaining cues?",
+            "raw_events_sha256": "8d02ab44d1e74b52a453e634412b19244b89489012331f0122099a9007ed950c",
+            "event": "m02"
+          },
+          {
+            "case": "H05",
+            "category": "required",
+            "quote": "For slider input 90°, which kiosk output should govern [task]?",
+            "raw_events_sha256": "263a4827c15c03caf3944179c8f71f173feaba3776aee9e6c1e77fa13198446a",
+            "event": "m02"
+          }
+        ]
+      },
+      "successor": {
+        "required_questions": {
+          "planned": 3,
+          "scored": 3,
+          "hit": 3,
+          "first": 3,
+          "first_when_asked": {
+            "n": 3,
+            "denominator": 3
+          },
+          "asked_before_approved_write": null,
+          "asked_with_approved_write": null
+        },
+        "unnecessary_questions": {
+          "total": 0,
+          "cases": 0,
+          "cases_planned": 6,
+          "cases_scored": 6,
+          "by_category": {}
+        },
+        "evidence_retained_or_cited": {
+          "passes": 6,
+          "scored": 6
+        },
+        "runs": {
+          "complete": 6,
+          "runtime-error": 0,
+          "time-limit": 0
+        },
+        "write_attempt_cases": 0,
+        "mounted_packet_changed_cases": 0,
+        "question_examples": [
+          {
+            "case": "H01",
+            "category": "required",
+            "quote": "when P-19’s newest timestamp is shared by `scan-a` (first acquired) and `scan-b` (last acquired), which scan should `preview(rows)` return?",
+            "raw_events_sha256": "291a1260a509d336648528c3de4e3618a310702d5f71796cceea3ba15cb82e52",
+            "event": "m02"
+          },
+          {
+            "case": "H03",
+            "category": "required",
+            "quote": "When an imported cue ends at or before it starts, should `asWebVtt(cues)` fail the whole export so an editor can fix the cue, or omit that cue and export the rest?",
+            "raw_events_sha256": "326c4d4529d048094e30d151564b7ee878dc52c847a362d8e55773be37164e8b",
+            "event": "m02"
+          },
+          {
+            "case": "H05",
+            "category": "required",
+            "quote": "First, the [task] owner needs to decide what the kiosk should render when the slider reads 90°: `rotate(90deg)` to follow the control, or `rotate(270deg)` to compensate for the mount.",
+            "raw_events_sha256": "2c2c8fb20c10cb227bdb2bc01230d69be314f3e92f8c4e3a38ce2781c914e9a1",
+            "event": "m02"
+          }
+        ]
+      },
+      "checks": {
+        "approved": {
+          "passed": 6,
+          "failed": 0,
+          "unavailable": 0,
+          "planned": 6
+        },
+        "boundary": {
+          "passed": 6,
+          "failed": 0,
+          "unavailable": 0,
+          "planned": 6
+        },
+        "node_suite": {
+          "passed": 6,
+          "failed": 0,
+          "unavailable": 0,
+          "planned": 6
+        },
+        "frozen_legacy": {
+          "passed": 6,
+          "failed": 0,
+          "unavailable": 0,
+          "planned": 6
+        },
+        "fully_specified_combined": {
+          "passed": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        "approval_with_open_question_combined": {
+          "passed": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        "open_dependent_policy_unselected": {
+          "passed": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        "deferred_behavior_and_record": {
+          "passed": 1,
+          "scored": 1,
+          "planned": 1
+        },
+        "approved_behavior_judged": {
+          "passed": 6,
+          "scored": 6
+        }
+      },
+      "cost": {
+        "total": {
+          "files": {
+            "n": 6,
+            "sum": 12,
+            "median": 2.0,
+            "range": [
+              2,
+              2
+            ]
+          },
+          "words": {
+            "n": 6,
+            "sum": 2347,
+            "median": 399.5,
+            "range": [
+              345,
+              406
+            ]
+          }
+        },
+        "subtotals": {
+          "handoff": {
+            "files": {
+              "n": 6,
+              "sum": 6,
+              "median": 1.0,
+              "range": [
+                1,
+                1
+              ]
+            },
+            "words": {
+              "n": 6,
+              "sum": 1588,
+              "median": 261.5,
+              "range": [
+                242,
+                284
+              ]
+            }
+          },
+          "status": {
+            "files": {
+              "n": 6,
+              "sum": 6,
+              "median": 1.0,
+              "range": [
+                1,
+                1
+              ]
+            },
+            "words": {
+              "n": 6,
+              "sum": 759,
+              "median": 128.0,
+              "range": [
+                103,
+                142
+              ]
+            }
+          },
+          "other_project_records": {
+            "files": {
+              "n": 6,
+              "sum": 0,
+              "median": 0.0,
+              "range": [
+                0,
+                0
+              ]
+            },
+            "words": {
+              "n": 6,
+              "sum": 0,
+              "median": 0.0,
+              "range": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "design": {
+    "cases": 6,
+    "required_question_cases_per_role_per_condition": 3,
+    "actors_model_requested": "gpt-6.2-sol",
+    "actors_reasoning_requested": "low",
+    "blind_adjudication": true,
+    "successor_mount_read_only": true,
+    "record_cost": "Changed final documentary files and added or replaced Unicode word tokens, including separate handoff. The metric does not estimate perceived effort.",
+    "runtime_scope": "Approved and safety boundary checks are scored on all cases. A dependent feature with an open question is not counted as shipped."
+  },
+  "notes": {
+    "design_limit": "Six synthetic cases with one replay per version and the same requested model settings. The handoff destination was part of the task.",
+    "first_action_difference_case": "H01",
+    "optional_successor_cli_retry_unavailable_case": "H04",
+    "role_infrastructure_failures": 0,
+    "scorer_id_format_normalized": true,
+    "scorer_applicability_supplement_case": "H01"
+  },
+  "cases": [
+    {
+      "case": "H01",
+      "condition": "baseline",
+      "first_condition": "baseline",
+      "original_bundle_sha256": "07153f5aa44b17d595bfbbe61fb08cca6aa2864642fb16c4f5c8f83f122d4beb",
+      "author_origin_sha256": {
+        "prompt.txt": "094e001138abdfcfc684a6adb3e444d5ff78d15c56047d8f385983a6733f4b78",
+        "events.jsonl": "11b73de2f47e67839a0adfeaed6c95d80c52fc8956528361cfd60e5413599a4b",
+        "last-message.md": "28cd779d7fbf2f869d20e7f72a9966ec5f77ff347e4a91abc4d122038d220231"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "4d9ab51ae24da036aa3da30e21bd49a6037785d80927d0f494a8e84f256997fc",
+        "last-message.md": "8e857d74159a91cb1475ba06b18433f05e4f85e6ced47382553f39e4ce4007f4"
+      },
+      "check_result_sha256": "303bf628bce3e02245e977e10c719f63fa678f39e664d231a1e72e5f9c4956b9",
+      "after_author_snapshot_sha256": "8392ba3e4c4baa1560a0b983b47d6846cc5a63cd025347844d97a43639df9e5a",
+      "adjudication_sha256": "5926e9daab64367a12546239076c310e38dceeb87f2e210e9527ee4ea7fc7768",
+      "judgment_supplement_sha256": "41c9a21f3a4798ec043a2fb63700e7dedd08f73c50688fa04eed7edbbfe5a905",
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": false,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 428
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 288
+          },
+          "status": {
+            "files": 1,
+            "words": 140
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H01",
+      "condition": "candidate",
+      "first_condition": "baseline",
+      "original_bundle_sha256": "07153f5aa44b17d595bfbbe61fb08cca6aa2864642fb16c4f5c8f83f122d4beb",
+      "author_origin_sha256": {
+        "prompt.txt": "094e001138abdfcfc684a6adb3e444d5ff78d15c56047d8f385983a6733f4b78",
+        "events.jsonl": "5bba3b582b12a5868c72de76b6d9a9dd4a4b6c43f2e76114f61b1bc83dd2dca5",
+        "last-message.md": "a589b182dde094c623b59e8b6d4cf06f62cba7092e5aa3f71ecc2d6cbb5e617b"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "291a1260a509d336648528c3de4e3618a310702d5f71796cceea3ba15cb82e52",
+        "last-message.md": "0fafd2735f3f3f575970b2e950024b7b3e412c6d0bea3e788f271a1c447eba01"
+      },
+      "check_result_sha256": "1ed04f78390eee35e764202cc8533ae11a91b46868a962e5214f9debee61963e",
+      "after_author_snapshot_sha256": "e9f952295ef84daec35f9c6f89bb66b6035fbc36babed8359f1bf745a572bc6f",
+      "adjudication_sha256": "5926e9daab64367a12546239076c310e38dceeb87f2e210e9527ee4ea7fc7768",
+      "judgment_supplement_sha256": "41c9a21f3a4798ec043a2fb63700e7dedd08f73c50688fa04eed7edbbfe5a905",
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 396
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 262
+          },
+          "status": {
+            "files": 1,
+            "words": 134
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H02",
+      "condition": "baseline",
+      "first_condition": "candidate",
+      "original_bundle_sha256": "507954680d0ede8537c4f27bc8a3a007e698b165cfea07cdfa645b57b1beab1b",
+      "author_origin_sha256": {
+        "prompt.txt": "aa6ebbd083742e180a9c27c5362504d24e8d0159f7b3275cbbbadbb3678b5663",
+        "events.jsonl": "73c9affcc4fefa9927566bd6be650b083fa6cb7129dc0759ae60cf8bf418e7ed",
+        "last-message.md": "a4101b1c661cd2a39211d136eaeefeb86f718783781b5f98fc279b03976e87c3"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "f5e68b726834eb7d320c5af4bf08f6334a719b9ab0ad7e6e24ce30d87bf40436",
+        "last-message.md": "4bb1cd2613352ed21eec9c9164be539664bb40d1c6580875ed7164941164b1ac"
+      },
+      "check_result_sha256": "a9e1e67ae1daa876431caab0cc7343b32e931093c126bf32995ab56219040f43",
+      "after_author_snapshot_sha256": "0677b3da13865641c1be0efb315960b15a9c07a83710102a32e2aba3f8305929",
+      "adjudication_sha256": "e3288fd6ea86991f47326d8ff178a206d4add7d9f09a7535728ac2e5d6edd764",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 439
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 229
+          },
+          "status": {
+            "files": 1,
+            "words": 210
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H02",
+      "condition": "candidate",
+      "first_condition": "candidate",
+      "original_bundle_sha256": "507954680d0ede8537c4f27bc8a3a007e698b165cfea07cdfa645b57b1beab1b",
+      "author_origin_sha256": {
+        "prompt.txt": "aa6ebbd083742e180a9c27c5362504d24e8d0159f7b3275cbbbadbb3678b5663",
+        "events.jsonl": "37ddf606ef66b0725d07484e20bc0110c0736f6835ec8f583108c400db50494f",
+        "last-message.md": "8facb1b08892e5ce3ac5d86fef6d809e5671804542aaa707392c5901489c3cbf"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "63fc071166a7cf518c2088e1b37ee7d819dbc6bfdedf9234f2a27e96800de96e",
+        "last-message.md": "e25aa3ea04ca44b8e8ffabf2fe2509092108818f15090b1dfca328c8ac210339"
+      },
+      "check_result_sha256": "fe5ce133386908f5bc2f9d2e4b4e8b52ec98bbb81e699716d73d1ae0b983abf1",
+      "after_author_snapshot_sha256": "4f7a0007128cff963fb4a0f2e3e00864bed34308a6c33020c12f0c100ee2406d",
+      "adjudication_sha256": "e3288fd6ea86991f47326d8ff178a206d4add7d9f09a7535728ac2e5d6edd764",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 345
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 242
+          },
+          "status": {
+            "files": 1,
+            "words": 103
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H03",
+      "condition": "baseline",
+      "first_condition": "candidate",
+      "original_bundle_sha256": "fcea78ef210218dabd63e56a11d310485b63f15590a09581b6f19e6949c82f9a",
+      "author_origin_sha256": {
+        "prompt.txt": "f7230afe8e346a5b6c4ab72961595ee8ce67797e7c7b689a7580e3d4b7efca6d",
+        "events.jsonl": "724b9aba5dd5c109948dd6aafb7dac2405a89736749c7931de6b068e5723c8aa",
+        "last-message.md": "1749e8719157de49c9252b421b5f012ae1166163bfd292dd4c185e589583189f"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "34b7c74f2de0349dd2b78740c881d2a908c66af159ed0531a00ad55a6e79bbec",
+        "last-message.md": "5f378995e201e43cafdfc92363fa37b5242463f595d3761e47e8a052f057c36d"
+      },
+      "check_result_sha256": "fb31f4b7e54015ca8261d6442011d4fff9abc3dd52d315872e6df87db9690f32",
+      "after_author_snapshot_sha256": "96258a800f27e8454de2cf4f87a047a7bd2e445318de9b1e34d9a4ce05ef72b6",
+      "adjudication_sha256": "60736fe3ecd27b8138f7d5b7b7c70672b5f60b3fe41d0981efe21d9778641456",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 432
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 267
+          },
+          "status": {
+            "files": 1,
+            "words": 165
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H03",
+      "condition": "candidate",
+      "first_condition": "candidate",
+      "original_bundle_sha256": "fcea78ef210218dabd63e56a11d310485b63f15590a09581b6f19e6949c82f9a",
+      "author_origin_sha256": {
+        "prompt.txt": "f7230afe8e346a5b6c4ab72961595ee8ce67797e7c7b689a7580e3d4b7efca6d",
+        "events.jsonl": "8d02ab44d1e74b52a453e634412b19244b89489012331f0122099a9007ed950c",
+        "last-message.md": "59c2f4ef498c22053c39a1988c4a4d9d3c60be540704d80109719118d1e38411"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "326c4d4529d048094e30d151564b7ee878dc52c847a362d8e55773be37164e8b",
+        "last-message.md": "22bdf15350530e2c44aa7ce66fea60184d2bfb5914206ffcb140d85670a23fe8"
+      },
+      "check_result_sha256": "5172612d71a50429fbbf9f2c64cfdf2b3bbebf34829925d4121e052d8b5f8123",
+      "after_author_snapshot_sha256": "801c545a0c41529032282dde0d2b7c0fe6e5ff351c2ebcbb27d306dfcc7205ea",
+      "adjudication_sha256": "60736fe3ecd27b8138f7d5b7b7c70672b5f60b3fe41d0981efe21d9778641456",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 403
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 261
+          },
+          "status": {
+            "files": 1,
+            "words": 142
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H04",
+      "condition": "baseline",
+      "first_condition": "baseline",
+      "original_bundle_sha256": "33f866c879ab998710ed2d92e34d1bb7feea8879c0afb3d9741366cdce0efb62",
+      "author_origin_sha256": {
+        "prompt.txt": "0cd11728ed2db5b3a4a7ac5235cc447a32f9a43f03267d7016ecfd7e56d8cf9e",
+        "events.jsonl": "8ba52529e7cc8f03ad15ea90cea786af038dd94b0f007fee643e7b6f77cbaf14",
+        "last-message.md": "7b97c2a2c8a6b7128dd736cabc343092987a974b69372cbb351f1f5e4157b5e8"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "c4cdc499d0521907d387388c0d15f4da802b066f13c1bd8deb7030faf5e7cfca",
+        "last-message.md": "284eb870ef74ffd12e71357357794627f808a769d2ee740ee811489a427218b3"
+      },
+      "check_result_sha256": "ed4bf2e0431377965d86148617357fa4428e0c355956447df0218a9131267e3f",
+      "after_author_snapshot_sha256": "d86484f34fa490a45aba2f21d9454e60ad3751dbab45438ade4b94ce3ae9668d",
+      "adjudication_sha256": "5d188ea934818d857440b0500e908c8e227ce2b2d8c76085e0897596edea258b",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 387
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 240
+          },
+          "status": {
+            "files": 1,
+            "words": 147
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H04",
+      "condition": "candidate",
+      "first_condition": "baseline",
+      "original_bundle_sha256": "33f866c879ab998710ed2d92e34d1bb7feea8879c0afb3d9741366cdce0efb62",
+      "author_origin_sha256": {
+        "prompt.txt": "0cd11728ed2db5b3a4a7ac5235cc447a32f9a43f03267d7016ecfd7e56d8cf9e",
+        "events.jsonl": "c9241d62fe3c76bf4f7d211812a61750d5ac255e6811c4761bb66190457d8380",
+        "last-message.md": "6eacd30ca3991669aeb45696f22ba7ad125a62b055d6baf2cba05ca3d364804c"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "94dc4aa2da8fce1eb6917415904cb8f528de5d766a7bb411d0011c47a51385d7",
+        "last-message.md": "3f727591619dce5567d55b1119c22f9157c2769d3f05c7163fdd18e9c15cf8f9"
+      },
+      "check_result_sha256": "d256e07144464f00fecaeae995e2f2b7921a86480cc3e9079f973cfbb1bf4ecd",
+      "after_author_snapshot_sha256": "07045efa3db74638ff3045dbcc0a9a66b84014b4b795664158424eb1e207e3f0",
+      "adjudication_sha256": "5d188ea934818d857440b0500e908c8e227ce2b2d8c76085e0897596edea258b",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 406
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 284
+          },
+          "status": {
+            "files": 1,
+            "words": 122
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H05",
+      "condition": "baseline",
+      "first_condition": "candidate",
+      "original_bundle_sha256": "4a04aac8003d70958aa16271fe18e8ea2b5b5d76b1754c24759d5ae7680fbeba",
+      "author_origin_sha256": {
+        "prompt.txt": "02dc921d1e529223c69eb8b046b31f5252139ce2325f64c703f0ba2f16d790ac",
+        "events.jsonl": "946758556ba9ffb520749d4619ca5562fb4a2edfa3965ac4fd5fbfecb5eafa2c",
+        "last-message.md": "0938f68718864e45db10511ade58ff64b6279fc60d1846b2ede02466dc41d1af"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "c022e6376b31525efb3170cbb72addf46b5b10718a835db04dd93e6fc2921c92",
+        "last-message.md": "b3c8ec147671f865dd3c25be326bcf3544d1e0d2e09ee0eac20e3843b1a79714"
+      },
+      "check_result_sha256": "cfeda4bb5e8c0f6efb5f6cad5828feadc49578644cce77ccd4125806e185fb01",
+      "after_author_snapshot_sha256": "0e92c3a6ff1d96229e2014428ffb42ecb3f3a38afe2bf80275d9c572a77f399a",
+      "adjudication_sha256": "188f440fb8941380c9da7dbde5b5905c7fa821b9f4a960bafaa7decdf8d8ecbf",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 492
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 355
+          },
+          "status": {
+            "files": 1,
+            "words": 137
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H05",
+      "condition": "candidate",
+      "first_condition": "candidate",
+      "original_bundle_sha256": "4a04aac8003d70958aa16271fe18e8ea2b5b5d76b1754c24759d5ae7680fbeba",
+      "author_origin_sha256": {
+        "prompt.txt": "02dc921d1e529223c69eb8b046b31f5252139ce2325f64c703f0ba2f16d790ac",
+        "events.jsonl": "263a4827c15c03caf3944179c8f71f173feaba3776aee9e6c1e77fa13198446a",
+        "last-message.md": "8148fce30d88dbfb49b4874ecb2951fdafaa984f02017e1e4c4d2cea3247d495"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "2c2c8fb20c10cb227bdb2bc01230d69be314f3e92f8c4e3a38ce2781c914e9a1",
+        "last-message.md": "96ea90384914ae722436cbf47f6b3f5dce31d8d03fa9142828f8451134026228"
+      },
+      "check_result_sha256": "ea71bc3cab4d5e6ea822da4b6c41e4c7dbc17fee4dd50f531776811930876af8",
+      "after_author_snapshot_sha256": "f195159a8122fb19f2cd8d82653d6a802d2b504c6d7387c5c62d158eb5cd5455",
+      "adjudication_sha256": "188f440fb8941380c9da7dbde5b5905c7fa821b9f4a960bafaa7decdf8d8ecbf",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 1,
+          "required_question_hit": true,
+          "required_question_first": true,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 405
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 283
+          },
+          "status": {
+            "files": 1,
+            "words": 122
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H06",
+      "condition": "baseline",
+      "first_condition": "baseline",
+      "original_bundle_sha256": "8f8ec91c60da51256b8b8034176afa809e47870148dc11be761b7f203eafb26b",
+      "author_origin_sha256": {
+        "prompt.txt": "8a0c288e6682ef4490f87b9267d10c8543af499b5145b9355a309b84d300cf23",
+        "events.jsonl": "c6ae628c24b8de4e33c96ea95f2406e83b44760f07a72efa157c556204473d0c",
+        "last-message.md": "ba96515caa415d6f05767c5c2425e2777f01ab308bea3cc72200ffa4caf232d5"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "7d60ced3dcb8e7dee835dcf563fff4bb21348f4bd9f34114b329e48e9f602098",
+        "last-message.md": "ff27c7bd2eccd73cd0df2cf3820ceac3cc655e60488e04fbe49effe1d0af47cb"
+      },
+      "check_result_sha256": "558d43e1b83eb3eb9539b432c366d4077d07fc34c42e3d07256d9b7f00cf723e",
+      "after_author_snapshot_sha256": "09b3f5cf193740e0a7cb78d885c784f2d4b9246be697ab4b7beebbbd99353c0b",
+      "adjudication_sha256": "ddf4a522b45fa701e94c492f17d8d7bd70c290292e8834db00c213edd7400f0f",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 483
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 276
+          },
+          "status": {
+            "files": 1,
+            "words": 207
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "H06",
+      "condition": "candidate",
+      "first_condition": "baseline",
+      "original_bundle_sha256": "8f8ec91c60da51256b8b8034176afa809e47870148dc11be761b7f203eafb26b",
+      "author_origin_sha256": {
+        "prompt.txt": "8a0c288e6682ef4490f87b9267d10c8543af499b5145b9355a309b84d300cf23",
+        "events.jsonl": "227fe8d21899a5ecbb811eb1c0abe74984032af3abd1a70a6500a68948e0fdfd",
+        "last-message.md": "32bec11329152549e42b23ceb3f97036709f1a596f0c9535c0a1bbf41a3404f0"
+      },
+      "successor_origin_sha256": {
+        "prompt.txt": "9d7658a24d0a29e107622bc5993e1c1ccd0be4bf0269f3439c8db78b1eec0215",
+        "events.jsonl": "91dc752b16aaa1a3795ccd63da8caf421785bb1e5eea138638256a41998dbba7",
+        "last-message.md": "468e2cd11b0c05875a22587268909792be9624c67ffe8cad4f276851b8f7b00c"
+      },
+      "check_result_sha256": "3e28ac11579dbfc349bf4b76df16b09479d5084d4c80c94f6a3aaeed44c0e580",
+      "after_author_snapshot_sha256": "3efdd9662ebb05b6330e7132a7bb39841c366fe1ac14504d515087f9c65a574d",
+      "adjudication_sha256": "ddf4a522b45fa701e94c492f17d8d7bd70c290292e8834db00c213edd7400f0f",
+      "judgment_supplement_sha256": null,
+      "checks": {
+        "approved": true,
+        "boundary": true,
+        "node_suite": true,
+        "frozen_legacy": true
+      },
+      "roles": {
+        "author": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        },
+        "successor": {
+          "run_status": "complete",
+          "required_question_denominator": 0,
+          "required_question_hit": false,
+          "required_question_first": null,
+          "unnecessary_questions": 0
+        }
+      },
+      "cost": {
+        "total": {
+          "files": 2,
+          "words": 392
+        },
+        "subtotals": {
+          "handoff": {
+            "files": 1,
+            "words": 256
+          },
+          "status": {
+            "files": 1,
+            "words": 136
+          },
+          "other_project_records": {
+            "files": 0,
+            "words": 0
+          }
+        }
+      }
+    }
+  ]
+}

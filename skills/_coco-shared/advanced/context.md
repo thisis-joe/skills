@@ -29,14 +29,14 @@ Fixed token percentages/file counts are hints, not proof that context is safe. N
 
 ## Task pickup
 
-1. Read the named trail's overview/latest state, then only the decisions needed to understand the stop point.
+1. Read the latest task state and follow the decision sources that explain the behavior being handed over.
 2. Inspect current branch/worktree, base/HEAD, dirty paths, actual commits and selected diff. Reconcile them with spec/task state and existing evidence.
-3. Separate accepted decisions, completed work, work in flight and pending blockers. Locate the first incomplete dependency-ready task.
+3. Check inherited questions against the applicable agreement using the [material-choice check](../workflow.md#questions-delegation-and-reports). Apply settled parts, including consequences of a still-open choice. A handoff calling something open does not override the agreement.
 4. If commit succeeded before the status update, verify that commit's contents/evidence and prepare the exact reconciliation for build; do not write completion status from the context phase or duplicate the work/commit.
 5. Reuse evidence only for unchanged relevant code/environment and matching checks. Recheck moved state or unsupported inherited claims without restarting every successful experiment.
-6. Route the remaining action: execute, verify, review, ship a recommendation, or investigate the failed run.
+6. When the work leaves a live product decision with a person, open the reply with the actual question to that owner, showing what each answer changes. An approved interim result can be reviewed while the owner decides. Put that parallel action after the question and identify the work or verification that awaits the answer. Respect an explicit decision to defer the question until a later milestone. With no question due, lead with the next permitted action.
 
-Output: inherited state, anything rechecked and why, exact resume point and remaining outcome. A stale checkbox or prior self-report is insufficient proof.
+In the pickup reply, explain the governing choice and its documented reason together, citing the source. If the reason is missing, say so without guessing. Give the verified state, remaining checks and exact resume point. Use the reply itself.
 
 Context owns inspection and the handoff packet. Build owns the authoritative completion-state write.
 If the user has authorized implementation resumption, continue directly in the build phase using this
@@ -66,11 +66,11 @@ Adjacent work stays out unless it blocks the named topic. Stop when the scoped t
 
 Carry the [workflow](../workflow.md) spec identity, stage/skill, manual or automatic basic mode, selections, specialist opt-ins and pending decisions. Reconcile implementation commits separately from formal review/runtime completion. Basic automatic mode ends before push and never migrates to another spec.
 
-Save a handoff outside the repository by default unless the user specifies a durable project destination. Include accepted goal/scope, current task/resume point, branch/base/dirty state, constraints/authorization, evidence, unresolved decisions and suggested integrated procedures.
+Use the existing task record as the handoff when it travels with the work. If a separate file is needed, save it outside the repository by default unless the user specifies a durable project destination. A short resume note with pointers usually suffices. Link the agreed scope and recorded decision reason. If the reason was given only in conversation, preserve it in the existing decision sentence. Add only the state the receiver would otherwise have to reconstruct: the working revision or uncommitted changes, current check results and gaps, and the part of the owner question still open after checking the agreement, or the next permitted action. Do this in the existing note.
 
 For an active askme exploration or quiz, also retain concepts with their work relevance, unresolved user questions, source/revision pointers, conversation mode and any pending quiz question. A compaction summary is incomplete evidence; recover only missing, session-linked context under askme's opening bound, never a history sweep. This adds no automatic file write.
 
-Reference existing specs, plans, ADRs, issues and commits rather than copying them. Redact secrets and private information; retain enough environment detail to make evidence interpretable. Report the file path. Launching a new worker/harness or sending the file is a separate action requiring current authorization and tool support.
+Give a resolvable pointer for each source the receiver needs. Leave steps already captured in the plan, implementation recaps and repeat command output there. Carry essential results inline when the source cannot travel. Redact private information and report the handoff location. Launching a new worker/harness or sending the file is a separate action requiring current authorization and tool support.
 
 At a phase boundary decide in order: continue if the next phase needs full reasoning and fits; discard context only when irrelevant; hand off when work must travel; delegate a scoped AFK remainder when appropriate; otherwise compact with an explicit continuation purpose. Mid-phase preserve the thread or isolate a bounded subtask. Compaction cannot restore reasoning it omitted.
 
