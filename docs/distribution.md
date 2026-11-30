@@ -1,5 +1,9 @@
 # COCO 공개 배포
 
+## 1.5.7 source version
+
+Version `1.5.7` reuses an accessible task record for handoff, carries the reason for consequential choices, and checks each part of a pending question against the approved rules before asking its owner. See the [release notes](coco-1.5.7.md).
+
 ## 1.5.6 source version
 
 Version `1.5.6` keeps prior planning evidence out of ordinary plans for existing changes and single-file implementations, and builds the default formal review handoff from current change evidence. See [release notes](coco-1.5.6.md).
